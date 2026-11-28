@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck de avistamiento | TAUKAR Espacios</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Paleta tomada del documento de especificaciones de TAUKAR Espacios */
+:root{
+  --verde-claro:#E3EACF;   /* fondo degradado de las portadas */
+  --caqui:#ABAC8A;         /* barras del logo y "ESPACIOS" */
+  --gris:#595959;          /* "TAUKAR" y texto */
+  --oliva:#424D22;         /* títulos */
+  --blanco:#FFFFFF;
+  --linea:#D5D8C4;
+  --madera:#8A6A3A;        /* solo para las notas de guía */
+  --fuente:"Avenir Next","Avenir","Jost","Nunito Sans",system-ui,sans-serif;
+  --op-fondo:#E3EACF; --op-acento:#424D22;
+}
+body[data-op="A"]{--op-fondo:#E3EACF;--op-acento:#424D22}   /* verde claro de la marca */
+body[data-op="B"]{--op-fondo:#E9E6D2;--op-acento:#7B7C52}   /* arena, hacia el caqui */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanco);color:var(--gris);font-family:var(--fuente);font-weight:400;font-size:17px;line-height:1.55}
+img,svg,canvas{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--oliva);outline-offset:2px}
+
+.borrador{background:var(--madera);color:#fff;font-size:14px;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.borrador button{background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.guia{border-left:4px solid var(--madera);background:rgba(138,106,58,.10);color:#5b4322;font-size:15px;line-height:1.45;padding:10px 12px;margin:16px 0 0;max-width:none}
+.guia b{font-weight:600}
+body.sin-guia .guia,body.sin-guia .borrador{display:none}
+
+/* Portada, como la del documento: degradado verde a blanco, título espaciado y árbol */
+.cubierta{position:relative;overflow:hidden;background:linear-gradient(100deg,var(--verde-claro) 0%,#F4F7EA 46%,#fff 72%);padding:44px 20px 40px;min-height:300px}
+.cubierta .arbol{position:absolute;right:14px;bottom:0;height:92%;max-height:340px;width:auto;mix-blend-mode:multiply;opacity:.75;pointer-events:none}
+.cubierta .texto{position:relative;max-width:760px;margin:0 auto;padding-right:min(36vw,190px)}
+.cubierta h1{margin:0;font-weight:400;font-size:clamp(30px,9vw,54px);line-height:1.15;letter-spacing:.24em;text-transform:uppercase;color:var(--oliva)}
+.cubierta .sub{margin:14px 0 0;font-weight:300;font-size:18px;color:var(--gris)}
+.ficha{margin:18px 0 0;padding:0;list-style:none;font-weight:300;font-size:16px;line-height:1.7}
+.ficha b{font-weight:500;color:var(--oliva)}
+.firma{max-width:800px;margin:0 auto;background:#fff;padding:16px 20px 4px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.firma img{width:230px;height:auto}
+.firma address{font-style:normal;font-weight:300;font-size:13px;letter-spacing:.14em;line-height:1.6}
+
+main{max-width:760px;margin:0 auto;padding:0 20px}
+section{padding-top:44px}
+/* Título de sección con las barras del logo */
+.rot{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px}
+.barras{flex:none;width:30px;padding-top:5px}
+.barras i{display:block;height:7px;background:var(--caqui);margin-bottom:4px}
+.barras i:nth-child(1),.barras i:nth-child(2){width:9px}
+.barras i:nth-child(3){width:30px;margin-bottom:0}
+h2{margin:0;font-weight:400;font-size:22px;line-height:1.25;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+h2 small{display:block;font-size:13px;letter-spacing:.34em;color:var(--caqui);font-weight:500;margin-top:3px}
+p{margin:0 0 14px;max-width:62ch}
+.programa{margin:0;padding:0;list-style:none;border-top:1px solid var(--linea)}
+.programa li{padding:11px 0 11px 22px;border-bottom:1px solid var(--linea);position:relative}
+.programa li::before{content:"";position:absolute;left:0;top:19px;width:9px;height:7px;background:var(--caqui)}
+/* Determinantes y bioclimática: croquis con texto */
+.croquis{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--linea)}
+.croquis article{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.croquis svg{width:112px;height:auto}
+.croquis h3{margin:0 0 3px;font-weight:500;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--oliva)}
+.croquis p{margin:0;font-weight:300;font-size:16px;line-height:1.4}
+@media(min-width:620px){.croquis{grid-template-columns:1fr 1fr;column-gap:28px}}
+.bloques{background:linear-gradient(180deg,#F4F7EA,#fff);margin:22px -8px 0;padding:6px 4px 2px}
+.bloques text{font-family:var(--fuente)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;font-weight:300}
+.leyenda i{display:inline-block;width:18px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(89,89,89,.35)}
+
+/* Bloque de opciones: el color de fondo cambia con cada opción */
+.opciones-bloque{background:var(--op-fondo);margin-top:44px;transition:background .35s}
+.selector{position:sticky;top:0;z-index:5;background:var(--op-fondo);padding:10px 12px 8px;transition:background .35s;border-bottom:1px solid rgba(0,0,0,.06)}
+.selector .fila{display:flex;gap:6px;max-width:760px;margin:0 auto}
+.selector button{flex:1;background:rgba(255,255,255,.55);border:1.5px solid var(--op-acento);padding:7px 4px 6px;cursor:pointer;line-height:1.2;min-height:50px;color:var(--op-acento)}
+.selector button b{display:block;font-weight:400;font-size:21px;letter-spacing:.1em}
+.selector button span{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.selector button[aria-pressed="true"]{background:var(--op-acento);color:#fff}
+.lema{max-width:760px;margin:0 auto;padding:16px 20px 14px}
+.lema h3{margin:0 0 6px;font-weight:400;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--op-acento)}
+.lema h3 em{font-style:normal;font-size:11px;letter-spacing:.14em;background:var(--op-acento);color:#fff;padding:2px 7px;margin-left:8px;vertical-align:3px;white-space:nowrap}
+.lema p{margin:0;font-weight:300;font-size:17px;line-height:1.45;color:var(--gris)}
+
+.portada{position:relative}
+.portada.tarde{background:linear-gradient(#3B4252 0%,#8A7460 55%,#C9A56F 82%,transparent 100%)}
+#modelo{width:100%;height:58vh;min-height:340px;max-height:620px;touch-action:pan-y;cursor:grab}
+#modelo:active{cursor:grabbing}
+.sin3d{display:none;padding:80px 20px;text-align:center}
+.controles{position:absolute;left:0;right:0;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 10px}
+.controles button{flex:1 1 0;max-width:150px;background:rgba(255,255,255,.92);border:1px solid var(--caqui);padding:8px 4px;font-size:13px;line-height:1.2;letter-spacing:.02em;cursor:pointer;min-height:44px;color:var(--gris)}
+.controles{flex-wrap:nowrap!important}
+.controles button.vista3d[aria-pressed="true"]{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.controles button[aria-pressed="true"]{background:var(--gris);border-color:var(--gris);color:#fff}
+.credito{display:none;position:absolute;left:8px;top:10px;font-size:10px;background:rgba(255,255,255,.75);padding:2px 6px;color:#595959}
+.pista{position:absolute;top:10px;right:12px;font-size:12px;letter-spacing:.08em;background:rgba(255,255,255,.8);padding:3px 8px}
+
+.areas-bloque{max-width:760px;margin:0 auto;padding:18px 20px 30px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:8px 0;border-bottom:1px solid rgba(89,89,89,.22);vertical-align:top;font-weight:400}
+.areas td:first-child{width:30px;color:var(--op-acento);font-weight:600}
+.areas td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.areas tr.total td{font-weight:600;color:var(--op-acento);border-bottom:2px solid var(--op-acento)}
+.areas tr.inv td{font-weight:300}
+.areas caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--op-acento);padding-bottom:6px;font-weight:500}
+
+.cambia{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--op-acento);margin:0 0 10px;font-weight:500}
+.plano{background:var(--op-fondo);margin:0 -20px;padding:4px;transition:background .35s}
+.plano text{font-family:var(--fuente)}
+.vive{margin:16px 0 0;font-weight:300}
+
+.vistas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vista{aspect-ratio:4/5;border:1.5px dashed var(--caqui);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-size:14px;line-height:1.3;font-weight:300;background:var(--op-fondo);transition:background .35s}
+.vista strong{font-weight:400;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--op-acento);margin-bottom:4px}
+@media(min-width:620px){.vista{aspect-ratio:3/2}}
+
+.compara{font-size:14px;line-height:1.3;table-layout:fixed}
+.compara th,.compara td{padding:8px 6px 8px 5px;hyphens:auto;border-bottom:1px solid var(--linea)}
+.compara thead th{font-weight:400;font-size:20px;letter-spacing:.1em;color:var(--gris);border-bottom:2px solid var(--gris)}
+.compara thead th small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--caqui);font-weight:500}
+.compara th[scope=row]{width:23%;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--caqui);font-weight:500;padding-left:0}
+.compara .cA{background:#EEF2E1}.compara .cB{background:#F2F0E3}
+.lote{background:#F7F8F2;margin:16px -8px 0;padding:6px}
+.lote svg{width:100%;height:auto}
+.lote text{font-family:var(--fuente)}
+.esquemas{display:grid;gap:12px;margin:14px -20px 0}
+.esquemas figcaption{padding:0 20px}
+.esquemas figure,.materiales figure{margin:0}
+.esquemas img{width:100%;height:auto;background:#fff}
+.esquemas figcaption{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--op-acento);margin-top:4px}
+.plano img{width:100%;height:auto;background:#fff}
+.materiales{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.materiales img,.materiales .sinfoto div{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#EEF0E6}
+.materiales .sinfoto div{border:1.5px dashed var(--caqui)}
+.materiales figcaption{font-size:14px;line-height:1.35;font-weight:300;margin-top:8px}
+.materiales figcaption b{display:block;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--oliva);margin-bottom:3px}
+.lote-det{margin:14px 0 4px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--oliva);font-weight:500}
+.compara thead th.activa{box-shadow:inset 0 -4px 0 var(--op-acento)}
+.compara .rec{display:inline-block;background:var(--oliva);color:#fff;font-size:9.5px;letter-spacing:.06em;font-weight:500;padding:1px 4px;margin-top:3px;white-space:nowrap}
+
+.sigue{margin:0;padding:0;list-style:none;border-top:1px solid var(--linea)}
+.sigue li{padding:11px 0;border-bottom:1px solid var(--linea);font-weight:300}
+.sigue b{display:inline-block;min-width:7em;font-weight:500;color:var(--oliva)}
+footer{margin-top:48px;background:linear-gradient(100deg,var(--verde-claro) 0%,#F4F7EA 50%,#fff 80%);padding:26px 20px 30px}
+footer .dentro{max-width:760px;margin:0 auto}
+footer img{width:210px;background:#fff}
+footer address{font-style:normal;font-weight:300;font-size:13px;letter-spacing:.14em;line-height:1.7;margin-top:12px}
+footer p{font-size:13px;font-weight:300;margin:14px 0 0}
+@media(prefers-reduced-motion:reduce){.opciones-bloque,.selector,.plano,.vista{transition:none}}
+
+/* Deck */
+.visor-bloque{background:var(--verde-claro);margin-top:44px}
+.visor-bloque .lema h3{color:var(--oliva)}
+#modelo{touch-action:none}
+.bajo3d{max-width:760px;margin:0 auto;padding:10px 20px 20px}
+.bajo3d button{width:100%;min-height:44px;background:rgba(255,255,255,.7);border:1.5px solid var(--oliva);color:var(--oliva);cursor:pointer;letter-spacing:.04em}
+.bajo3d button[aria-pressed="true"]{background:var(--oliva);color:#fff}
+.datos th{width:34%;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--caqui);font-weight:500;padding-right:10px}
+.datos td b{font-weight:500;color:var(--oliva)}
+.datos tr.total th,.datos tr.total td{color:var(--oliva);font-weight:500;border-bottom:2px solid var(--oliva);font-size:17px}
+.dibujo{background:#F7F8F2;margin:12px -8px 0;padding:6px}
+.dibujo svg{width:100%;height:auto}
+.dibujo text{font-family:var(--fuente)}
+.pie{font-size:14px;font-weight:300;margin:6px 0 20px}
+.programa li b{font-weight:500;color:var(--oliva)}
+.materiales .muestra{width:100%;aspect-ratio:4/3}
+.cubierta h1{font-size:clamp(24px,7.4vw,50px);letter-spacing:.18em}
+.cubierta .texto{padding-right:min(30vw,170px)}
+</style>
+</head>
+<body>
+
+<div class="borrador"><span>Borrador con notas de guía</span><button type="button" id="verGuia">Ocultar notas</button></div>
+
+<header class="cubierta">
+  <img class="arbol" src="arbol.png" alt="">
+  <div class="texto">
+    <h1>Deck de<br>avistamiento</h1>
+    <p class="sub">Plataforma elevada en teca</p>
+    <ul class="ficha">
+      <li>28 de noviembre de 2026</li>
+    </ul>
+  </div>
+</header>
+<div class="firma">
+  <img src="taukar-espacios.png" alt="TAUKAR Espacios">
+  <address>proyectos@arqteka.com<br>Cll 99 N. 11 b - 66<br>Cel 3159762675</address>
+</div>
+
+<main>
+  <section id="presentacion">
+    <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Presentación</h2></div>
+    <p>Una plataforma en teca de 2,50 × 2,00 m, elevada sobre la ladera, para sentarse a contemplar el paisaje.</p>
+    <p>Se apoya en ocho pilotes de eucalipto y una estructura de pino inmunizado. No hay cortes ni rellenos: el terreno queda intacto debajo y el deck sigue la pendiente con pilotes de distinta altura.</p>
+    <p class="guia"><b>Nota de guía:</b> revisa el texto. La ubicación del deck en el lote no está definida; por eso el 3D muestra un terreno esquemático con la pendiente del croquis.</p>
+  </section>
+</main>
+
+<div class="visor-bloque">
+  <div class="lema"><h3>El deck en 3D</h3><p>Gíralo con el dedo o el ratón y acerca con dos dedos o la rueda.</p></div>
+  <div class="portada">
+    <canvas id="modelo" aria-label="Modelo 3D del deck de avistamiento. Arrastra para girarlo."></canvas>
+    <div class="sin3d" id="sin3d">Este navegador no pudo mostrar el modelo 3D. Más abajo están la planta y el corte.</div>
+    <div class="pista" id="pista">Arrastra para girar</div>
+    <div class="controles">
+      <button type="button" class="vista3d" data-vista="iso" aria-pressed="true">Isométrico</button>
+      <button type="button" class="vista3d" data-vista="frente" aria-pressed="false">Frente</button>
+      <button type="button" class="vista3d" data-vista="lado" aria-pressed="false">Lateral</button>
+      <button type="button" class="vista3d" data-vista="planta" aria-pressed="false">Planta</button>
+    </div>
+  </div>
+  <div class="bajo3d"><button type="button" id="bTeca" aria-pressed="false">Ver la estructura sin el piso</button></div>
+</div>
+
+<main>
+  <section id="medidas">
+    <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Medidas</h2></div>
+    <table class="datos">
+      <tr><th scope="row">Superficie</th><td>2,50 × 2,00 m · <b>5,00 m²</b></td></tr>
+      <tr><th scope="row">Altura del piso</th><td>1,06 m sobre el terreno en la fila baja de pilotes y 0,53 m en la alta</td></tr>
+      <tr><th scope="row">Piso</th><td>28 tablas de teca de 8 cm, con junta de 1 cm</td></tr>
+      <tr><th scope="row">Apoyos</th><td>8 pilotes de eucalipto inmunizado de Ø 10 cm, en dos filas</td></tr>
+      <tr><th scope="row">Baranda</th><td>No incluida</td></tr>
+    </table>
+    <p class="guia"><b>Nota de guía:</b> las alturas salen del croquis; se ajustan cuando se mida el terreno en el sitio del deck. Con 1,30 m de altura la NSR-10 pide baranda: confirma si se deja así o si se ofrece como adicional.</p>
+  </section>
+
+  <section id="planta">
+    <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Planta y corte</h2></div>
+    <div class="dibujo"><svg viewBox="0 0 480 400" role="img" aria-label="Planta del deck de 2,50 por 2,00 metros"><rect x="60" y="50" width="350" height="280" fill="#EFDCCD" stroke="#9C5A34" stroke-width="1.5"/><line x1="71.9" y1="50" x2="71.9" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="84.4" y1="50" x2="84.4" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="97" y1="50" x2="97" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="109.5" y1="50" x2="109.5" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="122.1" y1="50" x2="122.1" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="134.6" y1="50" x2="134.6" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="147.2" y1="50" x2="147.2" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="159.7" y1="50" x2="159.7" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="172.3" y1="50" x2="172.3" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="184.8" y1="50" x2="184.8" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="197.4" y1="50" x2="197.4" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="209.9" y1="50" x2="209.9" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="222.5" y1="50" x2="222.5" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="235" y1="50" x2="235" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="247.5" y1="50" x2="247.5" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="260.1" y1="50" x2="260.1" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="272.6" y1="50" x2="272.6" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="285.2" y1="50" x2="285.2" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="297.7" y1="50" x2="297.7" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="310.3" y1="50" x2="310.3" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="322.8" y1="50" x2="322.8" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="335.4" y1="50" x2="335.4" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="347.9" y1="50" x2="347.9" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="360.5" y1="50" x2="360.5" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="373" y1="50" x2="373" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="385.6" y1="50" x2="385.6" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><line x1="398.1" y1="50" x2="398.1" y2="330" stroke="#9C5A34" stroke-width="0.8" opacity=".55"/><circle cx="67" cy="302" r="7" fill="none" stroke="#595959" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="67" cy="99" r="7" fill="none" stroke="#595959" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="179" cy="302" r="7" fill="none" stroke="#595959" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="179" cy="99" r="7" fill="none" stroke="#595959" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="291" cy="302" r="7" fill="none" stroke="#595959" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="291" cy="99" r="7" fill="none" stroke="#595959" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="403" cy="302" r="7" fill="none" stroke="#595959" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="403" cy="99" r="7" fill="none" stroke="#595959" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M60 32H410 M60 27v10 M410 27v10" stroke="#595959" stroke-width="1"/><text x="235" y="25" font-size="15" text-anchor="middle" fill="#595959">2,50</text><path d="M432 50V330 M427 50h10 M427 330h10" stroke="#595959" stroke-width="1"/><text x="438" y="195" font-size="15" fill="#595959">2,00</text><text x="235" y="356" font-size="13" letter-spacing="2" text-anchor="middle" fill="#424D22">LADO BAJO</text><text x="235" y="10" font-size="13" letter-spacing="2" text-anchor="middle" fill="#424D22">LADO ALTO</text></svg></div>
+    <p class="pie">Planta: las tablas van en el sentido de los 2,00 m. Los círculos punteados son los pilotes, debajo del piso.</p>
+    <div class="dibujo"><svg viewBox="0 0 535 344" role="img" aria-label="Corte transversal del deck sobre la ladera"><path d="M70 219.5 L475 70.7 L475 332 L70 332 Z" fill="#E3EACF" stroke="none"/><path d="M70 219.5 L475 70.7" stroke="#595959" stroke-width="1.6"/><rect x="145" y="189.2" width="15" height="90" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="4 3"/><rect x="145" y="42" width="15" height="147.2" fill="#C9C6BC" stroke="#595959" stroke-width="1"/><rect x="362.5" y="109.3" width="15" height="90" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="4 3"/><rect x="362.5" y="42" width="15" height="67.3" fill="#C9C6BC" stroke="#595959" stroke-width="1"/><rect x="122.5" y="42" width="300" height="12" fill="#E8C88E" stroke="#8A6A3A" stroke-width="1"/><polygon points="145.8,110.6 122.5,46.4 122.5,45 134.8,45 145.8,75.4" fill="#DDB679" stroke="#8A6A3A" stroke-width="1"/><polygon points="159.2,153.5 262.5,45 272.5,45 272.5,51.9 166,163.8 159.2,163.8" fill="#DDB679" stroke="#8A6A3A" stroke-width="1"/><polygon points="363.2,94.9 272.5,53 272.5,45 283.8,45 363.2,81.7" fill="#DDB679" stroke="#8A6A3A" stroke-width="1"/><polygon points="376.8,81.3 411,45 422.5,45 422.5,50.3 376.8,98.7" fill="#DDB679" stroke="#8A6A3A" stroke-width="1"/><rect x="122.5" y="33" width="6" height="12" fill="#E8C88E" stroke="#8A6A3A" stroke-width="1"/><rect x="196" y="33" width="6" height="12" fill="#E8C88E" stroke="#8A6A3A" stroke-width="1"/><rect x="269.5" y="33" width="6" height="12" fill="#E8C88E" stroke="#8A6A3A" stroke-width="1"/><rect x="343" y="33" width="6" height="12" fill="#E8C88E" stroke="#8A6A3A" stroke-width="1"/><rect x="416.5" y="33" width="6" height="12" fill="#E8C88E" stroke="#8A6A3A" stroke-width="1"/><rect x="122.5" y="30" width="300" height="3" fill="#9C5A34" stroke="#5C3317" stroke-width="1"/><path d="M128.5 30V189.2 M123.5 30h10 M123.5 189.2h10" stroke="#424D22" stroke-width="1"/><text x="122.5" y="114.6" font-size="15" text-anchor="end" fill="#424D22">1,06</text><path d="M394 30V109.3 M389 30h10 M389 109.3h10" stroke="#424D22" stroke-width="1"/><text x="400" y="74.6" font-size="15" text-anchor="start" fill="#424D22">0,53</text><text x="166" y="256.7" font-size="13" fill="#595959">0,60 enterrado</text><path d="M122.5 16H422.5 M122.5 11v10 M422.5 11v10" stroke="#595959" stroke-width="1"/><text x="272.5" y="11" font-size="15" text-anchor="middle" fill="#595959">2,00</text><text x="74" y="312.5" font-size="13" letter-spacing="2" fill="#424D22">LADO BAJO</text><text x="471" y="163.7" font-size="13" letter-spacing="2" text-anchor="end" fill="#424D22">LADO ALTO</text></svg></div>
+    <p class="pie">Corte transversal: el deck queda nivelado y los pilotes absorben la pendiente.</p>
+  </section>
+
+  <section id="construccion">
+    <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Cómo se construye</h2></div>
+    <ul class="programa">
+      <li><b>Pilotes.</b> Ocho rollizos de eucalipto inmunizado, enterrados 60 cm.</li>
+      <li><b>Estructura.</b> Vigas, viguetas y riostras de pino de 8 × 4 cm inmunizado, unidas a media madera y con pernos galvanizados.</li>
+      <li><b>Estabilidad.</b> En cada eje de pilotes, riostras en V y pies de amigo; a lo largo, dos guayas de acero con templador.</li>
+      <li><b>Piso.</b> Tablas de teca fijadas con tornillo inoxidable.</li>
+    </ul>
+  </section>
+
+  <section id="materiales">
+    <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Materiales</h2></div>
+    <div class="materiales">
+      <figure><div class="muestra" style="background:#9C5A34"></div><figcaption><b>Teca</b>Madera dura para exterior en el piso; con el tiempo toma un tono gris plata.</figcaption></figure>
+      <figure><div class="muestra" style="background:#E8C88E"></div><figcaption><b>Pino inmunizado</b>Toda la estructura bajo el piso, tratada contra humedad e insectos.</figcaption></figure>
+      <figure><div class="muestra" style="background:#9E9A8E"></div><figcaption><b>Eucalipto inmunizado</b>Pilotes rollizos, la parte que va en contacto con el terreno.</figcaption></figure>
+      <figure><div class="muestra" style="background:#6E747C"></div><figcaption><b>Acero galvanizado</b>Pernos, guayas y templadores, resistentes a la intemperie.</figcaption></figure>
+    </div>
+    <p class="guia"><b>Nota de guía:</b> el inmunizante que se cotizó (Stacon de Homecenter) es negro. Si la estructura va a quedar a la vista en color madera, hay que cambiar de producto.</p>
+  </section>
+
+  <section id="inversion">
+    <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Inversión</h2></div>
+    <table class="datos">
+      <tr class="total"><th scope="row">Presupuesto aproximado</th><td>$ 000000</td></tr>
+    </table>
+    <p class="guia"><b>Nota de guía:</b> los materiales suman cerca de $ 2.040.000 con IVA (precios del 29 de octubre de 2026). Falta la mano de obra y el transporte para dar el valor final.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="dentro">
+    <img src="taukar-espacios.png" alt="TAUKAR Espacios">
+    <address>proyectos@arqteka.com<br>Cll 99 N. 11 b - 66<br>Cel 3159762675</address>
+    <p>28 de noviembre de 2026. Diseño preliminar sujeto a ajustes, sin validez para construcción.</p>
+  </div>
+</footer>
+<script>
+document.getElementById('verGuia').addEventListener('click',function(){document.body.classList.add('sin-guia');});
+
+/* ====== Modelo 3D del deck (WebGL sin librerías) ======
+   modelo/deck.json: grupos est (estructura), teca, terreno y líneas de aristas, en base64. */
+(function(){
+  var cv=document.getElementById('modelo');
+  function sinModelo(e){cv.style.display='none';var s=document.getElementById('sin3d');s.style.display='block';
+    if(e)s.insertAdjacentHTML('beforeend','<small style="display:block;font-size:12px;opacity:.7;margin-top:8px">Detalle: '+String(e&&e.message||e).replace(/</g,'&lt;')+'</small>');
+    document.querySelector('.controles').style.display='none';document.getElementById('pista').style.display='none';document.querySelector('.bajo3d').style.display='none';}
+  var gl=cv.getContext('webgl',{antialias:true,alpha:true})||cv.getContext('experimental-webgl');
+  if(!gl){sinModelo('WebGL no disponible');return;}
+  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
+  function prog(vs,fs){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('shader: '+gl.getProgramInfoLog(p));return p;}
+  var pr,pl;
+  try{
+    pr=prog('attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 m;varying vec3 vc;varying vec3 vn;void main(){vc=c;vn=n;gl_Position=m*vec4(p,1.0);}',
+      'precision mediump float;varying vec3 vc;varying vec3 vn;uniform vec3 sol;void main(){vec3 n=normalize(vn);float d=abs(dot(n,sol));float cielo=0.55+0.45*abs(n.y);gl_FragColor=vec4(min(vc*(0.60+0.45*d)*(0.92+0.10*abs(n.y)),vec3(1.0)),1.0);}');
+    pl=prog('attribute vec3 p;uniform mat4 m;void main(){gl_Position=m*vec4(p,1.0);gl_Position.z-=0.00006*gl_Position.w;}',
+      'precision mediump float;uniform vec4 col;void main(){gl_FragColor=col;}');
+  }catch(e){sinModelo(e);return;}
+  var L={p:gl.getAttribLocation(pr,'p'),n:gl.getAttribLocation(pr,'n'),c:gl.getAttribLocation(pr,'c')},
+      U={m:gl.getUniformLocation(pr,'m'),sol:gl.getUniformLocation(pr,'sol')},
+      LL={p:gl.getAttribLocation(pl,'p')},UL={m:gl.getUniformLocation(pl,'m'),col:gl.getUniformLocation(pl,'col')};
+  gl.enable(gl.DEPTH_TEST);
+
+  function dec(s,T){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);}
+  function buf(a){var o=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,o);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return o;}
+  var B={},listo=false,conTeca=true;
+
+  /* Cámara orbital */
+  var C={az:-0.70,el:0.38,dist:6.6,t:[1.25,0.62,1.0]},meta=null,anim=null;
+  var VISTAS={iso:{az:-0.70,el:0.38,dist:6.6,t:[1.25,0.62,1.0]},
+              frente:{az:0.0,el:0.05,dist:6.4,t:[1.25,0.62,1.0]},
+              lado:{az:-1.5708,el:0.05,dist:6.0,t:[1.25,0.62,1.0]},
+              planta:{az:0.0,el:1.5607,dist:5.6,t:[1.25,1.0,1.0]}};
+  function persp(f,a,n,fa){var t=1/Math.tan(f/2);return [t/a,0,0,0, 0,t,0,0, 0,0,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0];}
+  function mul(a,b){var o=new Array(16);for(var i=0;i<4;i++)for(var j=0;j<4;j++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}
+  function mira(e,t,u){var z=[e[0]-t[0],e[1]-t[1],e[2]-t[2]],l=Math.hypot(z[0],z[1],z[2]);z=[z[0]/l,z[1]/l,z[2]/l];
+    var x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(x[0],x[1],x[2]);x=[x[0]/l,x[1]/l,x[2]/l];
+    var y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+    return [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1];}
+  /* az=0 mira desde el lado bajo (z negativo) */
+  function ojo(){var ce=Math.cos(C.el);return [C.t[0]+C.dist*ce*Math.sin(C.az),C.t[1]+C.dist*Math.sin(C.el),C.t[2]-C.dist*ce*Math.cos(C.az)];}
+
+  function tam(){var r=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);}}
+  function dibujaTri(g){if(!g||!g.cnt)return;
+    gl.bindBuffer(gl.ARRAY_BUFFER,g.p);gl.enableVertexAttribArray(L.p);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,g.n);gl.enableVertexAttribArray(L.n);gl.vertexAttribPointer(L.n,3,gl.BYTE,true,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,g.c);gl.enableVertexAttribArray(L.c);gl.vertexAttribPointer(L.c,3,gl.UNSIGNED_BYTE,true,0,0);
+    gl.drawArrays(gl.TRIANGLES,0,g.cnt);}
+  function dibujaLin(g,col,M){if(!g||!g.lcnt)return;gl.useProgram(pl);gl.uniformMatrix4fv(UL.m,false,M);gl.uniform4fv(UL.col,col);
+    gl.bindBuffer(gl.ARRAY_BUFFER,g.l);gl.enableVertexAttribArray(LL.p);gl.vertexAttribPointer(LL.p,3,gl.FLOAT,false,0,0);gl.drawArrays(gl.LINES,0,g.lcnt);}
+  function pinta(){if(!listo)return;tam();gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    var M=mul(persp(0.62,cv.width/Math.max(1,cv.height),0.05,60),mira(ojo(),C.t,Math.abs(C.el)>1.5?[0,0,1]:[0,1,0]));
+    gl.useProgram(pr);gl.uniformMatrix4fv(U.m,false,M);gl.uniform3fv(U.sol,[0.45,0.80,-0.40]);
+    gl.disableVertexAttribArray(LL.p);
+    dibujaTri(B.terreno);dibujaTri(B.est);if(conTeca)dibujaTri(B.teca);
+    gl.disableVertexAttribArray(L.n);gl.disableVertexAttribArray(L.c);
+    dibujaLin(B.lin,[0.33,0.25,0.12,0.55],M);if(conTeca)dibujaLin(B.linT,[0.30,0.16,0.08,0.6],M);
+    gl.useProgram(pr);gl.enableVertexAttribArray(L.n);gl.enableVertexAttribArray(L.c);}
+  var pend=false;function pide(){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;pinta();});}}
+
+  fetch('modelo/deck.json?v=1',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('modelo HTTP '+r.status);return r.json();}).then(function(d){
+    Object.keys(d.grupos).forEach(function(k){var g=d.grupos[k],o={};
+      if(g.cnt){o.cnt=g.cnt;o.p=buf(dec(g.p,Float32Array));o.n=buf(dec(g.n,Int8Array));o.c=buf(dec(g.c,Uint8Array));}
+      if(g.lcnt){o.lcnt=g.lcnt;o.l=buf(dec(g.l,Float32Array));}
+      B[k]=o;});
+    listo=true;pide();
+  }).catch(sinModelo);
+
+  /* Vistas fijas con transición corta */
+  var botones=[].slice.call(document.querySelectorAll('.vista3d'));
+  function irA(v){var a={az:C.az,el:C.el,dist:C.dist,t:C.t.slice()},b=VISTAS[v],d=b.az-a.az;
+    while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+    var t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:450;
+    botones.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.vista===v?'true':'false');});
+    cancelAnimationFrame(anim);
+    (function paso(){var k=dur?Math.min(1,(performance.now()-t0)/dur):1,s=k*k*(3-2*k);
+      C.az=a.az+d*s;C.el=a.el+(b.el-a.el)*s;C.dist=a.dist+(b.dist-a.dist)*s;
+      C.t=[0,1,2].map(function(i){return a.t[i]+(b.t[i]-a.t[i])*s;});pinta();if(k<1)anim=requestAnimationFrame(paso);})();}
+  botones.forEach(function(b){b.addEventListener('click',function(){irA(b.dataset.vista);});});
+  var bT=document.getElementById('bTeca');
+  bT.addEventListener('click',function(){conTeca=!conTeca;bT.setAttribute('aria-pressed',conTeca?'false':'true');bT.textContent=conTeca?'Ver la estructura sin el piso':'Volver a poner el piso';pide();});
+
+  /* Arrastre y zoom */
+  var pts={},d0=0,dist0=0;
+  function libre(){botones.forEach(function(x){x.setAttribute('aria-pressed','false');});document.getElementById('pista').style.display='none';}
+  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];
+    var k=Object.keys(pts);if(k.length===2){var a=pts[k[0]],b=pts[k[1]];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);dist0=C.dist;}});
+  cv.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;var k=Object.keys(pts);
+    if(k.length===1){var dx=e.clientX-pts[e.pointerId][0],dy=e.clientY-pts[e.pointerId][1];
+      C.az-=dx*0.009;C.el=Math.max(-0.05,Math.min(1.56,C.el+dy*0.006));libre();pide();}
+    pts[e.pointerId]=[e.clientX,e.clientY];
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d0>0){C.dist=Math.max(1.6,Math.min(12,dist0*d0/d));libre();pide();}}});
+  function suelta(e){delete pts[e.pointerId];d0=0;}
+  cv.addEventListener('pointerup',suelta);cv.addEventListener('pointercancel',suelta);
+  cv.addEventListener('wheel',function(e){e.preventDefault();C.dist=Math.max(1.6,Math.min(12,C.dist*Math.exp(e.deltaY*0.0012)));libre();pide();},{passive:false});
+  window.addEventListener('resize',pide);
+  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();},false);
+  cv.addEventListener('webglcontextrestored',function(){location.reload();},false);
+})();
+</script>
+</body>
+</html>
