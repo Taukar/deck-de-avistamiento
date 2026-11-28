@@ -335,12 +335,12 @@ document.getElementById('verGuia').addEventListener('click',function(){document.
   var B={},listo=false,conTeca=true;
 
   /* Cámara orbital */
-  var C={az:-0.70,el:0.38,dist:6.6,t:[1.25,0.62,1.0]},meta=null,anim=null;
-  var VISTAS={iso:{az:-0.70,el:0.38,dist:6.6,t:[1.25,0.62,1.0]},
-              frente:{az:0.0,el:0.05,dist:6.4,t:[1.25,0.62,1.0]},
-              lado:{az:-1.5708,el:0.05,dist:6.0,t:[1.25,0.62,1.0]},
-              planta:{az:0.0,el:1.5607,dist:5.6,t:[1.25,1.0,1.0]},
-              lote:{az:-0.55,el:0.40,dist:24,t:[1.25,0.2,-1.0]}};
+  var C={az:-0.70,el:0.42,dist:9.5,t:[1.25,0.4,1.0]},meta=null,anim=null;
+  var VISTAS={iso:{az:-0.70,el:0.42,dist:9.5,t:[1.25,0.4,1.0]},
+              frente:{az:0.0,el:0.08,dist:8.5,t:[1.25,0.45,1.0]},
+              lado:{az:-1.5708,el:0.08,dist:8.5,t:[1.25,0.45,1.0]},
+              planta:{az:0.0,el:1.5607,dist:6.0,t:[1.25,1.0,1.0]},
+              lote:{az:-0.62,el:0.50,dist:26,t:[1.25,-0.3,0.5]}};
   function persp(f,a,n,fa){var t=1/Math.tan(f/2);return [t/a,0,0,0, 0,t,0,0, 0,0,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0];}
   function mul(a,b){var o=new Array(16);for(var i=0;i<4;i++)for(var j=0;j<4;j++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}
   function mira(e,t,u){var z=[e[0]-t[0],e[1]-t[1],e[2]-t[2]],l=Math.hypot(z[0],z[1],z[2]);z=[z[0]/l,z[1]/l,z[2]/l];
@@ -364,11 +364,11 @@ document.getElementById('verGuia').addEventListener('click',function(){document.
     gl.disableVertexAttribArray(LL.p);
     dibujaTri(B.terreno);dibujaTri(B.est);if(conTeca)dibujaTri(B.teca);
     gl.disableVertexAttribArray(L.n);gl.disableVertexAttribArray(L.c);
-    dibujaLin(B.curvas,[0.47,0.50,0.38,0.9],M);dibujaLin(B.curvas10,[0.30,0.33,0.22,1.0],M);dibujaLin(B.lindero,[0.75,0.10,0.55,1.0],M);dibujaLin(B.lin,[0.33,0.25,0.12,0.55],M);if(conTeca)dibujaLin(B.linT,[0.30,0.16,0.08,0.6],M);
+    dibujaLin(B.curvas,[0.47,0.50,0.38,0.9],M);dibujaLin(B.curvas10,[0.30,0.33,0.22,1.0],M);dibujaLin(B.lindero,[0.75,0.10,0.55,1.0],M);if(C.dist<14)dibujaLin(B.lin,[0.33,0.25,0.12,0.55],M);if(conTeca&&C.dist<14)dibujaLin(B.linT,[0.30,0.16,0.08,0.6],M);
     gl.useProgram(pr);gl.enableVertexAttribArray(L.n);gl.enableVertexAttribArray(L.c);}
   var pend=false;function pide(){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;pinta();});}}
 
-  fetch('modelo/deck.json?v=2',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('modelo HTTP '+r.status);return r.json();}).then(function(d){
+  fetch('modelo/deck.json?v=3',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('modelo HTTP '+r.status);return r.json();}).then(function(d){
     Object.keys(d.grupos).forEach(function(k){var g=d.grupos[k],o={};
       if(g.cnt){o.cnt=g.cnt;o.p=buf(dec(g.p,Float32Array));o.n=buf(dec(g.n,Int8Array));o.c=buf(dec(g.c,Uint8Array));}
       if(g.lcnt){o.lcnt=g.lcnt;o.l=buf(dec(g.l,Float32Array));}
@@ -397,10 +397,10 @@ document.getElementById('verGuia').addEventListener('click',function(){document.
     var k=Object.keys(pts);if(k.length===2){var a=pts[k[0]],b=pts[k[1]];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);dist0=C.dist;}});
   cv.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;var k=Object.keys(pts);
     if(k.length===1){var dx=e.clientX-pts[e.pointerId][0],dy=e.clientY-pts[e.pointerId][1];
-      C.az-=dx*0.009;C.el=Math.max(-0.05,Math.min(1.56,C.el+dy*0.006));libre();pide();}
+      C.az+=dx*0.009;C.el=Math.max(-0.05,Math.min(1.56,C.el+dy*0.006));libre();pide();}
     pts[e.pointerId]=[e.clientX,e.clientY];
     if(k.length===2){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d0>0){C.dist=Math.max(1.6,Math.min(60,dist0*d0/d));libre();pide();}}});
-  function suelta(e){delete pts[e.pointerId];d0=0;}
+  function suelta(e){delete pts[e.pointerId];d0=0;var k=Object.keys(pts);if(k.length===1)pts[k[0]]=null,delete pts[k[0]];}
   cv.addEventListener('pointerup',suelta);cv.addEventListener('pointercancel',suelta);
   cv.addEventListener('wheel',function(e){e.preventDefault();C.dist=Math.max(1.6,Math.min(60,C.dist*Math.exp(e.deltaY*0.0012)));libre();pide();},{passive:false});
   window.addEventListener('resize',pide);
