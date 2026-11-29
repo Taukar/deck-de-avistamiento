@@ -20,6 +20,7 @@ ZL, ZH = 0.28, 1.57              # filas de pilotes (antes 0,20 y 1,65: 16 cm me
 RP, EMP = 0.05, 0.60             # pilote Ø10, empotramiento
 VZ = 1.00                        # vértice de la V
 LUZ_D = 0.05                     # luz mínima diagonal–terreno
+ANG = 45                         # diagonales del pilote alto (mín. recomendado 30°)
 QUEM, QUEMD, QUEMT, EUCA, ACERO, TECA, PINOB, HIERRO = (86, 66, 52), (98, 76, 60), (110, 88, 70), (96, 88, 78), (110, 116, 124), (156, 90, 52), (226, 196, 140), (90, 84, 80)
 G = {k: Grupo() for k in ('est', 'lin', 'teca', 'linT', 'd1', 'linD1', 'bar1', 'linB1')}
 xv = lambda x0, s: x0 if s > 0 else x0-0.04          # cara de la viga
@@ -46,18 +47,20 @@ def diag_ok(xa, A, B, h=0.08):
         p = A+(B-A)*t+nrm*h/2
         for x in (xa, xa+0.04): peor = min(peor, p[1]-H(x, p[0]))
     return peor
-def diag(x0, s, A_z, A_y, B, g=None, l=None, xplano=None):
+def diag(x0, s, A_z, A_y, B, g=None, l=None, xplano=None, ang=None):
     """pie en el pilote (z = A_z) a altura A_y, sube hasta que libre LUZ_D; cabeza B=(z,y) fija"""
     xa = xd(x0, s) if xplano is None else xplano
     y = A_y
     while diag_ok(xa, (A_z, y), B) < LUZ_D and y < B[1]-0.10: y += 0.01
+    if ang:                                   # mismo arranque, cabeza más cerca para llegar al ángulo pedido
+        sg = 1 if B[0] > A_z else -1; B = (A_z+sg*(B[1]-y)/math.tan(math.radians(ang)), B[1])
     g = g or G['est']; l = l or G['lin']
     A3, B3 = np.array([xa+0.02, y, A_z]), np.array([xa+0.02, B[1], B[0]])
     g.caja(barra(A3, B3, 0.04, 0.08, up=(0, 0, 1)), QUEMD, l)
     dd = (B3-A3)/np.linalg.norm(B3-A3)
     for P in (A3+dd*0.06, B3-dd*0.05): perno_x(g, xa-0.06, xa+0.10, P[1], P[2])
     L = float(np.linalg.norm(B3-A3)); ang = math.degrees(math.atan2(abs(B[1]-y), abs(B[0]-A_z)))
-    return y, L, ang, diag_ok(xa, (A_z, y), B)
+    return y, L, ang, diag_ok(xa, (A_z, y), B), B[0]
 INF = {'diagonales': {}, 'pilotes': {}}
 # ---------------- pilotes, vigas, diagonales
 for x0, s in FR:
@@ -72,9 +75,9 @@ for x0, s in FR:
     r = diag(x0, s, ZL-RP, 0.40, (0.04, 1.17), G['d1'], G['linD1']); INF['diagonales']['D1_%.2f' % x0] = r
     # D2 y D3: V con vértice bajo la vigueta central
     r = diag(x0, s, ZL+RP, 0.55, (VZ-0.02, 1.17)); INF['diagonales']['D2_%.2f' % x0] = r
-    r = diag(x0, s, ZH-RP, 0.80, (VZ+0.02, 1.17)); INF['diagonales']['D3_%.2f' % x0] = r
+    r = diag(x0, s, ZH-RP, 0.80, (VZ+0.02, 1.17), ang=ANG); INF['diagonales']['D3_%.2f' % x0] = r
     # D4 pie de amigo lado alto
-    r = diag(x0, s, ZH+RP, 0.95, (1.94, 1.17)); INF['diagonales']['D4_%.2f' % x0] = r
+    r = diag(x0, s, ZH+RP, 0.95, (1.94, 1.17), ang=ANG); INF['diagonales']['D4_%.2f' % x0] = r
 # ---------------- viguetas, listones de amarre, teca
 for yc in YC:
     caja(G['est'], G['lin'], 0, 2.5, VG0, VG1, yc-0.02, yc+0.02, QUEM)
@@ -100,7 +103,7 @@ HV = [PISO+(PT-0.08-PISO)*k/3 for k in (1, 2)]
 for x0, s in FR:                                       # lado bajo: la viga sale 8 cm y pasa entre los listones
     v = xv(x0, s)
     caja(b, lb, v, v+0.04, VB, VT, -0.08, 0, QUEM)
-    ya, L1, a1, c1 = diag(x0, s, ZL-RP, 0.40, (-0.04, 1.06), b, lb, xplano=v)   # D1 hasta el par de listones
+    ya, L1, a1, c1, _ = diag(x0, s, ZL-RP, 0.40, (-0.04, 1.06), b, lb, xplano=v)   # D1 hasta el par de listones
     arr = 1.06-0.13
     for xa_ in (v-0.04, v+0.04): caja(b, lb, xa_, xa_+0.04, arr, TOPL, -0.08, 0, PINOB)
     for y in (VB+0.025, VT-0.025): perno_x(b, v-0.05, v+0.09, y, -0.04)

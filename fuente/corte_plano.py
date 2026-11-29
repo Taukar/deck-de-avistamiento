@@ -42,8 +42,8 @@ for zr in (ZL, ZH):
 # diagonales (vistas, en el plano junto a la viga)
 D = INF['diagonales']
 bar((ZL+RP, D['D2_0.85'][0]), (0.98, 1.17), 0.08, lw=0.5)
-bar((ZH-RP, D['D3_0.85'][0]), (1.02, 1.17), 0.08, lw=0.5)
-bar((ZH+RP, D['D4_0.85'][0]), (1.94, 1.17), 0.08, lw=0.5)
+bar((ZH-RP, D['D3_0.85'][0]), (D['D3_0.85'][4], 1.17), 0.08, lw=0.5)
+bar((ZH+RP, D['D4_0.85'][0]), (D['D4_0.85'][4], 1.17), 0.08, lw=0.5)
 # viga cortada con su prolongación entre listones, viguetas, listones de amarre y teca
 rect(-0.08, 2.0, VB, VT, fc=GC, lw=0.9, z=5)
 for yc in YC:
@@ -76,9 +76,10 @@ txt(-0.04, v2, 'VARILLA CORRUGADA 12 mm', -8, 0, 'right'); txt(-0.04, v1, 'VARIL
 txt(1.2, 1.29, 'PISO TECA 8 x 1.8', 10, 14); txt(0.51, 1.24, 'VIGUETA 4 x 8 + LISTÓN DE AMARRE 4 x 3', 10, 26)
 txt(1.5, 1.18, 'VIGA 4 x 8 (PASA ENTRE LISTONES)', 30, 22)
 txt(0.10, 0.80, 'PIE DE AMIGO 4 x 8 HASTA LOS LISTONES', -28, -14, 'right')
-txt(0.68, 0.88, 'DIAGONAL 4 x 8', 6, -16); txt(1.75, 1.08, 'PIE DE AMIGO 4 x 8', 16, -10)
-txt(ZH, 0.6, 'ALFARDA Ø10', 18, -8); txt(1.35, H(X0, 1.35), 'TERRENO NATURAL', 22, -8)
+txt(0.68, 0.88, 'DIAGONAL 4 x 8', 6, -16); txt(1.70, 1.09, 'PIE DE AMIGO 4 x 8 · 45°', 34, -6)
+txt(1.40, 1.07, 'DIAGONAL 4 x 8 · 45°', 46, -20)
+txt(ZH, 0.55, 'ALFARDA Ø10', 22, -26); txt(1.25, H(X0, 1.25), 'TERRENO NATURAL', 50, -20)
 txt(ZH+0.05, 2.11, 'BARANDA LATERAL (AL FONDO)', 16, 8)
 ax.text(140, 205, 'DECK DE AVISTAMIENTO · CORTE CON BARANDA OP1 · 1:20', fontsize=10, ha='center', weight='bold')
 ax.text(140, 12, 'DIAGONALES A MÍN. 0.05 DEL TERRENO · COTAS EN m', fontsize=6.5, ha='center')
-fig.savefig('/home/claude/out/Suesca_deck_corte_baranda_rev2.pdf'); fig.savefig('/home/claude/out/Suesca_deck_corte_baranda_rev2.jpg', dpi=150)
+fig.savefig('/home/claude/out/Suesca_deck_corte_baranda_rev3.pdf'); fig.savefig('/home/claude/out/Suesca_deck_corte_baranda_rev3.jpg', dpi=150)
