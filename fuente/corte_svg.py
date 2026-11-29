@@ -2,7 +2,7 @@
 import json, numpy as np
 from malla import *
 D = json.load(open('/home/claude/deck-de-avistamiento/modelo/deck.json')); G = D['grupos']
-HN, HC = np.load('/home/claude/work/HC.npy'); g = json.load(open('/home/claude/work/HCgrid.json'))
+HN, HC = np.load('/home/claude/deck-de-avistamiento/fuente/datos/HC.npy'); HC = HN; g = json.load(open('/home/claude/deck-de-avistamiento/fuente/datos/HCgrid.json'))
 XS, Z0, Z1 = 0.85, -2.6, 3.6
 W, Hh, k = 651, 376, 95.0
 ox, oy = 30-Z0*k, 300
@@ -16,7 +16,6 @@ def perfil(Hm):
 out = []
 pc = perfil(HC); pn = perfil(HN)
 out.append('<path d="M%.1f %.1f ' % (pc[0][0], Hh-4)+' '.join('L%.1f %.1f' % p for p in pc)+' L%.1f %.1f Z" fill="#E3EACF" stroke="none"/>' % (pc[-1][0], Hh-4))
-out.append('<path d="'+'M'+' L'.join('%.1f %.1f' % p for p in pn)+'" fill="none" stroke="#8A8A7A" stroke-width="1" stroke-dasharray="5 4"/>')
 out.append('<path d="'+'M'+' L'.join('%.1f %.1f' % p for p in pc)+'" fill="none" stroke="#595959" stroke-width="1.6"/>')
 QUEMD = (98, 76, 60)
 for kname in ('est', 'd1', 'teca'):
@@ -36,15 +35,15 @@ def cota_v(z, y0, y1, txt, lado=1):
     out.append('<text x="%.1f" y="%.1f" font-size="12" fill="#424D22" text-anchor="%s">%s</text>' % (x+lado*6, (Y(y0)+Y(y1))/2+4, 'start' if lado > 0 else 'end', txt))
 i = int(round((XS-g['xs0'])/g['dd'])); hz = lambda z: HC[int(round((z-g['zs0'])/g['dd'])), i]
 f = lambda v: ('%.2f' % v).replace('.', ',')
-cota_v(-0.12, hz(0.2), 1.30, f(1.30-hz(0.2)), -1)
-cota_v(2.12, hz(1.65), 1.30, f(1.30-hz(1.65)), 1)
+cota_v(0.12, hz(0.28), 1.30, f(1.30-hz(0.28)), -1)
+cota_v(2.12, hz(1.57), 1.30, f(1.30-hz(1.57)), 1)
 out.append('<path d="M%.1f %.1f H%.1f" stroke="#424D22" stroke-width="0.8"/>' % (X(0), Y(1.30)-22, X(2.0)))
 for zz in (0, 2.0): out.append('<path d="M%.1f %.1f v8" stroke="#424D22" stroke-width="0.8"/>' % (X(zz), Y(1.30)-26))
 out.append('<text x="%.1f" y="%.1f" font-size="12" fill="#424D22" text-anchor="middle">2,00</text>' % (X(1.0), Y(1.30)-27))
-out.append('<text x="%.1f" y="%.1f" font-size="11" fill="#595959" letter-spacing="1.5">LÍNEA PUNTEADA: TERRENO NATURAL · CONTINUA: RECORTADO 10 cm BAJO LA MADERA</text>' % (X(-2.4), 30))
+out.append('<text x="%.1f" y="%.1f" font-size="11" fill="#595959" letter-spacing="1.5">DIAGONALES A 5 cm DEL TERRENO, SIN RECORTES</text>' % (X(-2.4), 30))
 svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="Corte transversal del deck sobre la ladera">%s</svg>' % (W, Hh, ''.join(out))
 s = open('/home/claude/deck-de-avistamiento/index.html').read()
 a = s.index('<svg viewBox="0 0 651 376"'); z = s.index('</svg>', a)+6
 s = s[:a]+svg+s[z:]
 open('/home/claude/deck-de-avistamiento/index.html', 'w').write(s)
-print('ok', f(1.30-hz(0.2)), f(1.30-hz(1.65)), f(1.30-hz(2.0)))
+print('ok')
