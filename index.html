@@ -216,6 +216,7 @@ body.con-full{overflow:hidden}
 .cubierta.con-vers{padding-bottom:58px}
 .aviso-ver{background:#7B7C52;color:#fff;font-size:13px;padding:8px 20px;text-align:center}
 .aviso-ver a{color:#fff;font-weight:600;margin-left:6px}
+.ver-sub{white-space:nowrap}
 .bpdf{display:block;margin:26px 0 0;background:#6E7B45;color:#fff;text-align:center;font-size:15px;letter-spacing:.03em;padding:15px 12px;text-decoration:none}
 .bpdf:hover{background:#5d6939}
 @media print{@page{size:letter;margin:12mm}.borrador,.visor-bloque,.vers,.bpdf,.aviso-ver,.iso .opciones,.guia{display:none!important}
@@ -495,7 +496,7 @@ body{font-size:12pt}section{padding-top:22px;break-inside:auto}.dibujo,.iso,tabl
       if(demo)a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',a.href);[].forEach.call(ul.querySelectorAll('a'),function(x){x.classList.toggle('on',x===a);});});
       li.appendChild(a);ul.appendChild(li);});
     cub.appendChild(ul);cub.classList.add('con-vers');
-    if(!demo&&esta&&String(L[0].n)!==esta){var d=document.createElement('div');d.className='aviso-ver';d.innerHTML='Estás viendo la V'+esta+', una versión anterior.<a href="'+raiz+'">Ver la vigente</a>';document.body.insertBefore(d,document.body.firstChild);}}
+    var sub=document.querySelector('.sub');if(sub&&!demo){var sp=document.createElement('span');sp.className='ver-sub';sp.textContent=' · V'+act;sub.appendChild(sp);}
   fetch(raiz+'versiones.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{versiones:[]};}).then(function(d){pinta(d.versiones);}).catch(function(){pinta([]);});
 })();
 </script>
