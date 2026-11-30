@@ -40,7 +40,7 @@ body.sin-guia .guia,body.sin-guia .borrador{display:none}
 .cubierta{position:relative;overflow:hidden;background:linear-gradient(100deg,var(--verde-claro) 0%,#F4F7EA 46%,#fff 72%);padding:44px 20px 40px;min-height:300px}
 .cubierta .arbol{position:absolute;right:14px;bottom:0;height:92%;max-height:340px;width:auto;mix-blend-mode:multiply;opacity:.75;pointer-events:none}
 .cubierta .texto{position:relative;max-width:760px;margin:0 auto;padding-right:min(36vw,190px)}
-.cubierta h1{margin:0;font-weight:400;font-size:clamp(30px,9vw,54px);line-height:1.15;letter-spacing:.24em;text-transform:uppercase;color:var(--oliva)}
+.cubierta h1{margin:0;font-weight:400;font-size:clamp(30px,9vw,54px);line-height:1.15;letter-spacing:.08em;text-transform:uppercase;color:var(--oliva)}
 .cubierta .sub{margin:14px 0 0;font-weight:300;font-size:18px;color:var(--gris)}
 .ficha{margin:18px 0 0;padding:0;list-style:none;font-weight:300;font-size:16px;line-height:1.7}
 .ficha b{font-weight:500;color:var(--oliva)}
@@ -186,9 +186,27 @@ footer p{font-size:13px;font-weight:300;margin:14px 0 0}
 .resumen td:nth-child(2){font-weight:300}
 .presu tr[data-op].activa td{background:rgba(227,234,207,.8)}
 .controles button{font-size:12px!important;padding:8px 2px!important}
-.cubierta h1{font-size:clamp(24px,7.4vw,50px);letter-spacing:.18em}
+.cubierta h1{font-size:clamp(24px,7.4vw,50px);letter-spacing:.08em}
 .cubierta .texto{padding-right:min(30vw,170px)}
-.credito{font-size:11px;color:#8a8478;margin-top:10px}img.muestra{object-fit:cover}
+.iso{margin:22px 0 8px}
+.iso-cuerpo{position:relative;display:grid;grid-template-columns:40% 1fr;column-gap:4%;align-items:start}
+.iso-txt{position:relative}
+.iso-txt span{position:absolute;left:0;display:block;width:fit-content;max-width:100%;line-height:1.3}
+.iso-cuerpo img{width:100%;height:auto;background:#fff}
+.iso-lin{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.iso-lin line{stroke:#000;stroke-width:1}
+.presu tr.esp td{border:0;height:64px;padding:0}
+.portada{width:calc(100% - 48px);max-width:980px;margin:0 auto}
+#modelo{touch-action:pan-y!important}
+.portada.activo #modelo,.portada.full #modelo{touch-action:none!important}
+.pista{left:10px;right:auto!important;pointer-events:none}
+.portada.activo .pista,.portada.full .pista{display:none}
+.ampliar{position:absolute;top:8px;right:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);border:1px solid var(--caqui);cursor:pointer;padding:0;color:var(--gris);z-index:2}
+.ampliar svg{width:20px;height:20px}
+.portada.full{position:fixed;inset:0;width:auto;max-width:none;margin:0;z-index:60;background:var(--verde-claro)}
+.portada.full #modelo{height:100vh;height:100dvh;max-height:none}
+body.con-full{overflow:hidden}
+@media (max-width:600px){.iso-cuerpo{grid-template-columns:42% 1fr;column-gap:3%}.iso-txt span{font-size:15px;line-height:1.25}}
 </style>
 </head>
 <body>
@@ -220,17 +238,17 @@ footer p{font-size:13px;font-weight:300;margin:14px 0 0}
 </main>
 
 <div class="visor-bloque">
-  <div class="lema"><h3>El deck en 3D</h3><p>Gira con un dedo o el clic. Desplaza con dos dedos o con la rueda presionada. Acerca pellizcando o girando la rueda, hacia donde está el cursor.</p></div>
+  <div class="lema"><h3>El deck en 3D</h3><p>Toca o haz clic en el modelo para activarlo. Gira con un dedo o el clic, desplaza con dos dedos o con la rueda presionada y acerca pellizcando o con la rueda. Fuera del modelo la página baja normal.</p></div>
   <div class="portada">
     <canvas id="modelo" aria-label="Modelo 3D del deck de avistamiento. Arrastra para girarlo."></canvas>
     <div class="sin3d" id="sin3d">Este navegador no pudo mostrar el modelo 3D. Más abajo están la planta y el corte.</div>
-    <div class="pista" id="pista">Arrastra para girar</div>
+    <div class="pista" id="pista">Toca el modelo para moverlo</div>
+    <button type="button" class="ampliar" id="ampliar" aria-label="Ver en pantalla completa"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
     <div class="controles">
       <button type="button" class="vista3d" data-vista="iso" aria-pressed="true">Isométrico</button>
       <button type="button" class="vista3d" data-vista="frente" aria-pressed="false">Frente</button>
       <button type="button" class="vista3d" data-vista="lado" aria-pressed="false">Lateral</button>
       <button type="button" class="vista3d" data-vista="planta" aria-pressed="false">Planta</button>
-      <button type="button" class="vista3d" data-vista="lote" aria-pressed="false">En el lote</button>
     </div>
   </div>
   <div class="bajo3d"><div class="opciones"><button type="button" class="opc3d" data-opc="0" aria-pressed="true">Sin baranda</button><button type="button" class="opc3d" data-opc="1" aria-pressed="false">Baranda</button></div><button type="button" id="bTeca" aria-pressed="false">Ver la estructura sin el piso</button></div>
@@ -266,31 +284,14 @@ footer p{font-size:13px;font-weight:300;margin:14px 0 0}
       <li><b>Baranda (opcional).</b> En el volado y los laterales, de 0,85 m sobre el piso. Parales de dos listones de pino de 4 × 8 por fuera del deck, anclados a los pilotes, con la viga pasando entre ellos y el pie de amigo llegando hasta ellos, pasamanos de teca de 8 × 2 por dentro y dos varillas corrugadas de 12 mm.</li>
       <li><b>Piso.</b> Tablas de teca atornilladas por debajo a listones de amarre de pino fijados a las viguetas: no se ven tornillos por encima.</li>
     </ul>
-  </section>
-
-  <section id="materiales">
-    <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Materiales</h2></div>
-    <div class="iso-mat">
+    <div class="iso" id="iso">
       <div class="opciones"><button type="button" class="opc3d" data-opc="0" aria-pressed="true">Sin baranda</button><button type="button" class="opc3d" data-opc="1" aria-pressed="false">Baranda</button></div>
-      <img id="isoMat" src="img/materiales_sin.jpg" alt="Isométrico del deck con los materiales señalados">
+      <div class="iso-cuerpo"><div class="iso-txt" id="isoTxt"></div><img id="isoImg" src="img/iso_sin.jpg" width="900" height="673" alt="Isométrico del deck con los materiales señalados"><svg class="iso-lin" id="isoLin" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#000"/></marker></defs></svg></div>
     </div>
-    <div class="materiales">
-      <figure><img class="muestra" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Quarter_sawn_surface_in_teak_wood_deck_%28cropped%29.jpg/500px-Quarter_sawn_surface_in_teak_wood_deck_%28cropped%29.jpg" alt="Superficie de teca" loading="lazy"><figcaption><b>Teca</b>Madera dura para exterior en el piso.</figcaption></figure>
-      <figure><img class="muestra" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Surface_of_Yakisugi.jpg/500px-Surface_of_Yakisugi.jpg" alt="Madera quemada" loading="lazy"><figcaption><b>Pino quemado</b>Toda la estructura bajo el piso, quemada e inmunizada con Stacon.</figcaption></figure>
-      <figure><img class="muestra" src="img/alfarda.jpg" alt="Pilotes rollizos de eucalipto inmunizado"><figcaption><b>Eucalipto inmunizado</b>Pilotes rollizos de Ø 10 cm, la parte que va en contacto con el terreno.</figcaption></figure>
-      <figure><img class="muestra" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Schrauben_st%C3%BCckverzinkt.jpg" alt="Pernos galvanizados" loading="lazy"><figcaption><b>Acero galvanizado</b>Pernos, tuercas, arandelas y tornillos de todas las uniones.</figcaption></figure>
-    </div>
-    <p class="credito">Fotos de referencia: Wikimedia Commons — teca, XyloNerd (CC0); madera quemada, japanese_craft_construction (CC BY 2.0); pernos galvanizados, Trissi1234 (CC BY-SA 4.0).</p>
   </section>
 
   <section id="inversion">
     <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Inversión</h2></div>
-    <table class="presu resumen">
-      <tr><th scope="col">Propuesta</th><th scope="col">Descripción</th><th scope="col" class="val">Valor</th></tr>
-      <tr data-op="0" class="activa"><td>Deck</td><td>Deck de teca sin baranda</td><td class="val">$ 3.403.000</td></tr>
-      <tr data-op="1"><td>Con baranda</td><td>Deck con baranda de 0,85 m</td><td class="val">$ 4.311.000</td></tr>
-    </table>
-    <h3 class="presu-t">Detalle</h3>
     <table class="presu">
       <tr><th scope="col">Ítem</th><th scope="col" class="val">Valor</th></tr>
       <tr><td>Madera estructural</td><td class="val">$ 1.346.000</td></tr>
@@ -298,7 +299,7 @@ footer p{font-size:13px;font-weight:300;margin:14px 0 0}
       <tr><td>Tornillería galvanizada</td><td class="val">$ 516.000</td></tr>
       <tr><td>Pintura de protección y varios</td><td class="val">$ 235.000</td></tr>
       <tr class="total"><td>Deck</td><td class="val">$ 3.403.000</td></tr>
-      <tr><td>Baranda</td><td class="val">$ 908.000</td></tr>
+      <tr class="esp"><td colspan="2"></td></tr>
       <tr class="total"><td>Deck con baranda</td><td class="val">$ 4.311.000</td></tr>
     </table>
     <p class="pie">Valores con materiales y mano de obra. El material del deck se envía junto con el material restante de la cabaña.</p>
@@ -346,8 +347,7 @@ document.getElementById('verGuia').addEventListener('click',function(){document.
   var VISTAS={iso:{az:-0.70,el:0.42,dist:9.5,t:[1.25,0.4,1.0]},
               frente:{az:0.0,el:0.08,dist:8.5,t:[1.25,0.45,1.0]},
               lado:{az:-1.5708,el:0.08,dist:8.5,t:[1.25,0.45,1.0]},
-              planta:{az:0.0,el:1.5607,dist:7.5,t:[1.25,1.0,1.0]},
-              lote:{az:-0.62,el:0.50,dist:26,t:[1.25,-0.3,0.5]}};
+              planta:{az:0.0,el:1.5607,dist:7.5,t:[1.25,1.0,1.0]}};
   function persp(f,a,n,fa){var t=1/Math.tan(f/2);return [t/a,0,0,0, 0,t,0,0, 0,0,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0];}
   function mul(a,b){var o=new Array(16);for(var i=0;i<4;i++)for(var j=0;j<4;j++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}
   function mira(e,t,u){var z=[e[0]-t[0],e[1]-t[1],e[2]-t[2]],l=Math.hypot(z[0],z[1],z[2]);z=[z[0]/l,z[1]/l,z[2]/l];
@@ -398,11 +398,11 @@ document.getElementById('verGuia').addEventListener('click',function(){document.
   bT.addEventListener('click',function(){conTeca=!conTeca;bT.setAttribute('aria-pressed',conTeca?'false':'true');bT.textContent=conTeca?'Ver la estructura sin el piso':'Volver a poner el piso';pide();});
 
   var opc=0,bo=[].slice.call(document.querySelectorAll('.opc3d'));
-  bo.forEach(function(b){b.addEventListener('click',function(){opc=+b.dataset.opc;bo.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.opc===b.dataset.opc?'true':'false');});var im=document.getElementById('isoMat');if(im)im.src=opc?'img/materiales_baranda.jpg':'img/materiales_sin.jpg';
+  bo.forEach(function(b){b.addEventListener('click',function(){opc=+b.dataset.opc;bo.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.opc===b.dataset.opc?'true':'false');});if(window.isoPon)isoPon(opc);
     document.querySelectorAll('[data-op]').forEach(function(el){el.classList.toggle('activa',+el.dataset.op===opc);});pide();});});
   /* Arrastre: girar (clic o un dedo), desplazar (rueda presionada, clic derecho, Mayús o dos dedos) y zoom hacia el cursor */
   var pts={},d0=0,dist0=0,m0=null,modo='gira';
-  function libre(){botones.forEach(function(x){x.setAttribute('aria-pressed','false');});document.getElementById('pista').style.display='none';}
+  function libre(){botones.forEach(function(x){x.setAttribute('aria-pressed','false');});}
   function ejes(){var e=ojo(),f=[C.t[0]-e[0],C.t[1]-e[1],C.t[2]-e[2]],lf=Math.hypot(f[0],f[1],f[2]);f=f.map(function(v){return v/lf;});
     var up=Math.abs(C.el)>1.5?[0,0,1]:[0,1,0],r=[f[1]*up[2]-f[2]*up[1],f[2]*up[0]-f[0]*up[2],f[0]*up[1]-f[1]*up[0]],lr=Math.hypot(r[0],r[1],r[2]);r=r.map(function(v){return v/lr;});
     var u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];return {r:r,u:u};}
@@ -410,7 +410,8 @@ document.getElementById('verGuia').addEventListener('click',function(){document.
   function mueve(dx,dy){var E=ejes(),k=mpp();for(var i=0;i<3;i++)C.t[i]+=(-dx*E.r[i]+dy*E.u[i])*k;}
   cv.addEventListener('contextmenu',function(e){e.preventDefault();});
   cv.addEventListener('mousedown',function(e){if(e.button===1)e.preventDefault();});
-  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];
+  var por=cv.parentNode,tap=null;function activo(){return por.classList.contains('activo')||por.classList.contains('full');}
+  cv.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'&&!activo()){tap=[e.clientX,e.clientY,performance.now()];return;}por.classList.add('activo');cv.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];
     modo=(e.button===1||e.button===2||e.shiftKey)?'mueve':'gira';
     var k=Object.keys(pts);if(k.length===2){var a=pts[k[0]],b=pts[k[1]];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);dist0=C.dist;m0=[(a[0]+b[0])/2,(a[1]+b[1])/2];}});
   cv.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;var k=Object.keys(pts);
@@ -418,14 +419,47 @@ document.getElementById('verGuia').addEventListener('click',function(){document.
     if(k.length===1){if(modo==='mueve')mueve(dx,dy);else{C.az+=dx*0.009;C.el=Math.max(-0.05,Math.min(1.56,C.el+dy*0.006));}libre();pide();}
     if(k.length===2){var a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
       if(m0){mueve(m[0]-m0[0],m[1]-m0[1]);}m0=m;if(d0>0){C.dist=Math.max(0.4,Math.min(60,dist0*d0/d));}libre();pide();}});
-  function suelta(e){delete pts[e.pointerId];d0=0;m0=null;modo='gira';}
+  function suelta(e){if(tap&&e.type==='pointerup'&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<10&&performance.now()-tap[2]<500)por.classList.add('activo');tap=null;delete pts[e.pointerId];d0=0;m0=null;modo='gira';}
   cv.addEventListener('pointerup',suelta);cv.addEventListener('pointercancel',suelta);
-  cv.addEventListener('wheel',function(e){e.preventDefault();var R=cv.getBoundingClientRect(),ox=e.clientX-R.left-R.width/2,oy=e.clientY-R.top-R.height/2,
+  cv.addEventListener('wheel',function(e){if(!activo())return;e.preventDefault();var R=cv.getBoundingClientRect(),ox=e.clientX-R.left-R.width/2,oy=e.clientY-R.top-R.height/2,
     nd=Math.max(0.4,Math.min(60,C.dist*Math.exp(e.deltaY*0.0012))),f=1-nd/C.dist,E=ejes(),k=mpp();
     for(var i=0;i<3;i++)C.t[i]+=(ox*E.r[i]-oy*E.u[i])*k*f;C.dist=nd;libre();pide();},{passive:false});
   window.addEventListener('resize',pide);
+  /* Activar / desactivar el visor para no robarle el desplazamiento a la página */
+  document.addEventListener('pointerdown',function(e){if(!por.contains(e.target))por.classList.remove('activo');},true);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(en){en.forEach(function(x){if(x.intersectionRatio<0.4)por.classList.remove('activo');});},{threshold:[0,0.4]}).observe(cv);
+  /* Pantalla completa */
+  var bA=document.getElementById('ampliar'),icA=bA.innerHTML,icC='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l12 12M16 4L4 16"/></svg>';
+  function ponFull(on){por.classList.toggle('full',on);document.body.classList.toggle('con-full',on);bA.innerHTML=on?icC:icA;bA.setAttribute('aria-label',on?'Salir de pantalla completa':'Ver en pantalla completa');setTimeout(pide,60);pide();}
+  bA.addEventListener('click',function(){var on=!por.classList.contains('full');
+    if(on){ponFull(true);if(por.requestFullscreen)por.requestFullscreen().catch(function(){});}
+    else{if(document.fullscreenElement)document.exitFullscreen();ponFull(false);}});
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&por.classList.contains('full'))ponFull(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&por.classList.contains('full')&&!document.fullscreenElement)ponFull(false);});
+
   cv.addEventListener('webglcontextlost',function(e){e.preventDefault();},false);
   cv.addEventListener('webglcontextrestored',function(){location.reload();},false);
+})();
+
+/* Isométrico de materiales: textos a la izquierda, flechas a la derecha */
+(function(){
+  var D={"0": {"img": "img/iso_sin.jpg", "w": 900, "h": 673, "p": [["Piso en teca", 0.6013, 0.1459], ["Pilote en eucalipto", 0.7096, 0.6849], ["Vigas en pino quemado", 0.0364, 0.1771], ["Diagonales en pino quemado", 0.1795, 0.2693], ["Diagonal longitudinal en pino", 0.577, 0.501], ["Pernos galvanizados", 0.7094, 0.36]]}, "1": {"img": "img/iso_baranda.jpg", "w": 900, "h": 834, "p": [["Piso en teca", 0.6133, 0.3427], ["Pilote en eucalipto", 0.7165, 0.7575], ["Vigas en pino quemado", 0.0749, 0.3667], ["Diagonales en pino quemado", 0.2113, 0.4376], ["Diagonal longitudinal en pino", 0.5901, 0.616], ["Pernos galvanizados", 0.7163, 0.5075], ["Parales de baranda en pino", 0.0538, 0.1511], ["Pasamanos en teca", 0.2435, 0.1131], ["Varilla corrugada", 0.4991, 0.355]]}},img=document.getElementById('isoImg'),tx=document.getElementById('isoTxt'),sv=document.getElementById('isoLin'),cur='0',NS='http://www.w3.org/2000/svg';
+  function lay(){var d=D[cur],R=sv.getBoundingClientRect(),I=img.getBoundingClientRect(),T=tx.getBoundingClientRect();
+    if(!I.width)return;
+    var sp=[].slice.call(tx.children).sort(function(a,b){return a._y-b._y;}),fin=0;
+    sp.forEach(function(e){var h=e.offsetHeight,y=Math.max(I.top-T.top+e._y*I.height-h/2,fin?fin+8:0);e.style.top=y+'px';fin=y+h;});
+    tx.style.height=fin+'px';
+    [].slice.call(sv.querySelectorAll('line')).forEach(function(l){l.remove();});
+    sp.forEach(function(e){var r=e.getBoundingClientRect(),l=document.createElementNS(NS,'line');
+      l.setAttribute('x1',r.right-R.left+6);l.setAttribute('y1',r.top-R.top+r.height/2);
+      l.setAttribute('x2',I.left-R.left+e._x*I.width);l.setAttribute('y2',I.top-R.top+e._y*I.height);
+      l.setAttribute('marker-end','url(#fl)');sv.appendChild(l);});}
+  window.isoPon=function(o){cur=String(o);var d=D[cur];tx.innerHTML='';
+    d.p.forEach(function(p){var e=document.createElement('span');e.textContent=p[0];e._x=p[1];e._y=p[2];tx.appendChild(e);});
+    img.width=d.w;img.height=d.h;img.src=d.img;if(img.complete)lay();};
+  img.addEventListener('load',lay);window.addEventListener('resize',lay);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);
+  isoPon(0);
 })();
 </script>
 </body>
