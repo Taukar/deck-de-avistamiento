@@ -92,7 +92,7 @@ texto(sh(s,'CuadroTexto 2'),[[('Una plataforma en teca de 2,50 × 2,00 m, elevad
 for q in sh(s,'CuadroTexto 2').text_frame.paragraphs:q.space_after=Pt(5)
 for n in ('Imagen 5','Picture 2'):borra(sh(s,n))
 imagen(s,'/home/claude/deck-de-avistamiento/img/iso_sin.jpg',0.3,2.75,4.3,3.9)
-tabla(s,4.8,2.9,4.9,[['MEDIDA','DATO'],['Superficie','2,50 × 2,00 m · 5,00 m²'],['Altura del piso','0,85 a 0,87 m sobre el terreno en la fila de pilotes del volado y 0,38 a 0,43 m en la del frente de acceso'],['Piso','28 tablas de teca de 8 cm, con junta de 1 cm'],['Baranda','Opcional, de 0,85 m de alto en el volado y los dos laterales; el frente de acceso queda libre para entrar'],['Apoyos','8 pilotes de eucalipto inmunizado de Ø 10 cm, en dos filas a 1,29 m']],[1.35,3.55],sz=10)
+tabla(s,4.8,2.9,4.9,[['MEDIDA','DATO'],['Superficie','2,50 × 2,00 m · 5,00 m²'],['Altura del piso','0,85 a 0,87 m sobre el terreno en la fila de pilotes del volado y 0,38 a 0,43 m en la del frente de acceso'],['Piso','28 tablas de teca de 8 cm, con junta de 1 cm'],['Baranda','Opcional, de 0,85 m de alto en el volado y un lateral; el frente de acceso y el otro lateral quedan libres'],['Apoyos','8 pilotes de eucalipto inmunizado de Ø 10 cm, en dos filas a 1,29 m']],[1.35,3.55],sz=10)
 # 3 planta
 s=S[2];cab(s,'DECK DE AVISTAMIENTO','DECK','Planta','2,50 × 2,00 m')
 borra(sh(s,'Imagen 25'));imagen(s,IMG+'planta.png',0.6,1.35,8.8,5.3)
@@ -113,7 +113,7 @@ for n in ('Imagen 5','Picture 2'):borra(sh(s,n))
 imagen(s,IMG+'iso_sin.png',0.4,3.7,9.2,3.5)
 # 6 baranda
 s=S[5];cab(s,'DECK DE AVISTAMIENTO','DECK','Baranda','Opcional')
-texto(sh(s,'CuadroTexto 2'),[[('Baranda. ',True),('En el volado y los laterales, de 0,85 m sobre el piso. Parales de dos listones de pino de 4 × 8 por fuera del deck, anclados a los pilotes, con la viga pasando entre ellos y el pie de amigo llegando hasta ellos, pasamanos de teca de 8 × 2 por dentro y dos varillas corrugadas de 12 mm.',False)]])
+texto(sh(s,'CuadroTexto 2'),[[('Baranda. ',True),('En el volado y un lateral, de 0,85 m sobre el piso. Parales de dos listones de pino de 4 × 8 por fuera del deck, anclados a los pilotes, con la viga pasando entre ellos y el pie de amigo llegando hasta ellos, pasamanos de teca de 8 × 2 por dentro y dos varillas corrugadas de 12 mm.',False)]])
 sh(s,'CuadroTexto 2').height=Inches(1.0)
 for n in ('Imagen 5','Picture 2'):borra(sh(s,n))
 imagen(s,IMG+'iso_bar.png',0.4,2.55,9.2,4.7)

@@ -111,12 +111,13 @@ for x0, s in FR:                                       # lado bajo: la viga sale
 for xe, sg in ((0.0, -1), (2.5, 1)):                   # laterales: pares en los pilotes, anclados al rollizo
     x0 = 0.05 if xe == 0 else 2.45
     xa, xb = (xe-0.08, xe) if sg < 0 else (xe, xe+0.08)
-    for zr in (ZL, ZH):
+    for zr in ((ZL, ZH) if xe == 0 else (ZL,)):          # 30-nov: lateral de x=2,50 sin baranda (solo el par de la esquina)
         t = H(x0, zr); a = min(t+0.75*(VT-t), VT-0.25)
         for za in (zr-0.06, zr+0.02): caja(b, lb, xa, xb, a, TOPL, za, za+0.04, PINOB)
         caja(b, lb, xa, xb, a, a+0.17, zr-0.02, zr+0.02, PINOB)
         for h in (a+0.05, a+0.12, a+0.19): perno_x(b, min(xa, x0)-0.01, max(xb, x0)+0.01, h, zr)
         INF.setdefault('arranque_lat', {})['%.2f_%.2f' % (x0, zr)] = round(a, 3)
+    if xe != 0: continue
     xi = (xe, xe+0.02) if sg < 0 else (xe-0.02, xe)
     caja(b, lb, xi[0], xi[1], PT-0.08, PT, 0.02, ZH+0.06, TECA)
     for h in HV: b.caja(barra(((xa+xb)/2, h, 0.0), ((xa+xb)/2, h, ZH+0.06), 0.012, 0.012), HIERRO)

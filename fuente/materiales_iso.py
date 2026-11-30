@@ -8,6 +8,7 @@ s=s.replace("var C={az:-0.70,el:0.42,dist:9.5,t:[1.25,0.4,1.0]}","var C=%s"%json
 for a in ("dibujaTri(B.terreno);","dibujaLin(B.curvas,[0.47,0.50,0.38,0.9],M);","dibujaLin(B.curvas10,[0.30,0.33,0.22,1.0],M);","dibujaLin(B.lindero,[0.75,0.10,0.55,1.0],M);"):
     assert a in s; s=s.replace(a,"")
 s=s.replace("clearColor(0,0,0,0)","clearColor(1,1,1,1)")
+s=s.replace("if(g.lcnt){o.lcnt=g.lcnt;o.l=buf(dec(g.l,Float32Array));}","if(g.lcnt){var L0=dec(g.l,Float32Array),K=[];for(var q=0;q<L0.length;q+=6){var ok=true;for(var r=0;r<6;r+=3){if(L0[q+r]<-0.3||L0[q+r]>2.8||L0[q+r+2]<-0.3||L0[q+r+2]>2.3)ok=false;}if(ok)for(var r=0;r<6;r++)K.push(L0[q+r]);}o.lcnt=K.length/3;o.l=buf(new Float32Array(K));}")
 open(B+'index.html','w').write(s)
 class Q(SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
@@ -18,7 +19,7 @@ async def main():
         b=await p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"])
         pg=await b.new_page(viewport={"width":1000,"height":900},device_scale_factor=2)
         await pg.goto("http://localhost:8777/index.html",wait_until="networkidle");await pg.wait_for_timeout(2500)
-        await pg.evaluate("document.getElementById('pista').style.display='none';document.querySelector('.controles').style.display='none';document.querySelector('.portada').style.background='#fff'")
+        await pg.evaluate("document.getElementById('pista').style.display='none';document.querySelector('.controles').style.display='none';document.querySelector('.portada').style.background='#fff';var q=document.getElementById('ampliar');if(q)q.style.display='none'")
         cv=await pg.query_selector('#modelo')
         for o in ('0','1'):
             await pg.click('button[data-opc="%s"]'%o);await pg.wait_for_timeout(1500)

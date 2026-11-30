@@ -274,7 +274,7 @@ body{font-size:12pt}section{padding-top:22px;break-inside:auto}.dibujo,.iso,tabl
       <tr><th scope="row">Superficie</th><td>2,50 × 2,00 m · <b>5,00 m²</b></td></tr>
       <tr><th scope="row">Altura del piso</th><td>0,85 a 0,87 m sobre el terreno en la fila de pilotes del volado y 0,38 a 0,43 m en la del frente de acceso</td></tr>
       <tr><th scope="row">Piso</th><td>28 tablas de teca de 8 cm, con junta de 1 cm</td></tr>
-      <tr><th scope="row">Baranda</th><td>Opcional, de 0,85 m de alto en el volado y los dos laterales; el frente de acceso queda libre para entrar</td></tr>
+      <tr><th scope="row">Baranda</th><td>Opcional, de 0,85 m de alto en el volado y un lateral; el frente de acceso y el otro lateral quedan libres</td></tr>
       <tr><th scope="row">Apoyos</th><td>8 pilotes de eucalipto inmunizado de Ø 10 cm, en dos filas a 1,29 m</td></tr>
     </table>
   </section>
@@ -293,12 +293,12 @@ body{font-size:12pt}section{padding-top:22px;break-inside:auto}.dibujo,.iso,tabl
       <li><b>Pilotes.</b> Ocho pilotes de eucalipto inmunizado de Ø 10 cm, quemados y con Stacon, enterrados 60 cm.</li>
       <li><b>Estructura.</b> Vigas, viguetas y riostras de pino de 8 × 4 cm, quemado e inmunizado con Stacon, unidas a media madera y con pernos galvanizados.</li>
       <li><b>Estabilidad.</b> En cada eje de pilotes, riostras en V y pies de amigo; a lo largo, dos diagonales de madera de 4 × 4 en la fila de pilotes del volado; todas las diagonales quedan a 5 cm del terreno.</li>
-      <li><b>Baranda (opcional).</b> En el volado y los laterales, de 0,85 m sobre el piso. Parales de dos listones de pino de 4 × 8 por fuera del deck, anclados a los pilotes, con la viga pasando entre ellos y el pie de amigo llegando hasta ellos, pasamanos de teca de 8 × 2 por dentro y dos varillas corrugadas de 12 mm.</li>
+      <li><b>Baranda (opcional).</b> En el volado y un lateral, de 0,85 m sobre el piso. Parales de dos listones de pino de 4 × 8 por fuera del deck, anclados a los pilotes, con la viga pasando entre ellos y el pie de amigo llegando hasta ellos, pasamanos de teca de 8 × 2 por dentro y dos varillas corrugadas de 12 mm.</li>
       <li><b>Piso.</b> Tablas de teca atornilladas por debajo a listones de amarre de pino fijados a las viguetas: no se ven tornillos por encima.</li>
     </ul>
     <div class="iso" id="iso">
       <div class="opciones"><button type="button" class="opc3d" data-opc="0" aria-pressed="true">Sin baranda</button><button type="button" class="opc3d" data-opc="1" aria-pressed="false">Baranda</button></div>
-      <div class="iso-cuerpo"><div class="iso-txt" id="isoTxt"></div><img id="isoImg" src="img/iso_sin.jpg" width="900" height="673" alt="Isométrico del deck con los materiales señalados"><svg class="iso-lin" id="isoLin" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#8f8f8f"/></marker></defs></svg></div>
+      <div class="iso-cuerpo"><div class="iso-txt" id="isoTxt"></div><img id="isoImg" src="img/iso_sin.jpg?v=3" width="900" height="673" alt="Isométrico del deck con los materiales señalados"><svg class="iso-lin" id="isoLin" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#8f8f8f"/></marker></defs></svg></div>
     </div>
   </section>
 
@@ -388,7 +388,7 @@ body{font-size:12pt}section{padding-top:22px;break-inside:auto}.dibujo,.iso,tabl
     gl.useProgram(pr);gl.enableVertexAttribArray(L.n);gl.enableVertexAttribArray(L.c);}
   var pend=false;function pide(){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;pinta();});}}
 
-  fetch('modelo/deck.json?v=9',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('modelo HTTP '+r.status);return r.json();}).then(function(d){
+  fetch('modelo/deck.json?v=10',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('modelo HTTP '+r.status);return r.json();}).then(function(d){
     Object.keys(d.grupos).forEach(function(k){var g=d.grupos[k],o={};
       if(g.cnt){o.cnt=g.cnt;o.p=buf(dec(g.p,Float32Array));o.n=buf(dec(g.n,Int8Array));o.c=buf(dec(g.c,Uint8Array));}
       if(g.lcnt){o.lcnt=g.lcnt;o.l=buf(dec(g.l,Float32Array));}
@@ -456,7 +456,7 @@ body{font-size:12pt}section{padding-top:22px;break-inside:auto}.dibujo,.iso,tabl
 
 /* Isométrico de materiales: textos a la izquierda, flechas a la derecha */
 (function(){
-  var D={"0": {"img": "img/iso_sin.jpg", "w": 900, "h": 673, "p": [["Piso en teca", 0.6013, 0.1459], ["Pilote en eucalipto", 0.7096, 0.6849], ["Vigas en pino quemado", 0.0364, 0.1771], ["Diagonales en pino quemado", 0.1795, 0.2693], ["Diagonal longitudinal en pino", 0.577, 0.501], ["Pernos galvanizados", 0.7094, 0.36]]}, "1": {"img": "img/iso_baranda.jpg", "w": 900, "h": 834, "p": [["Piso en teca", 0.6133, 0.3427], ["Pilote en eucalipto", 0.7165, 0.7575], ["Vigas en pino quemado", 0.0749, 0.3667], ["Diagonales en pino quemado", 0.2113, 0.4376], ["Diagonal longitudinal en pino", 0.5901, 0.616], ["Pernos galvanizados", 0.7163, 0.5075], ["Parales de baranda en pino", 0.0538, 0.1511], ["Pasamanos en teca", 0.2435, 0.1131], ["Varilla corrugada", 0.4991, 0.355]]}},img=document.getElementById('isoImg'),tx=document.getElementById('isoTxt'),sv=document.getElementById('isoLin'),cur='0',NS='http://www.w3.org/2000/svg';
+  var D={"0": {"img": "img/iso_sin.jpg?v=3", "w": 900, "h": 673, "p": [["Piso en teca", 0.6013, 0.1459], ["Pilote en eucalipto", 0.7096, 0.6849], ["Vigas en pino quemado", 0.0364, 0.1771], ["Diagonales en pino quemado", 0.1795, 0.2693], ["Diagonal longitudinal en pino", 0.577, 0.501], ["Pernos galvanizados", 0.7094, 0.36]]}, "1": {"img": "img/iso_baranda.jpg?v=2", "w": 900, "h": 834, "p": [["Piso en teca", 0.6133, 0.3427], ["Pilote en eucalipto", 0.7165, 0.7575], ["Vigas en pino quemado", 0.0749, 0.3667], ["Diagonales en pino quemado", 0.2113, 0.4376], ["Diagonal longitudinal en pino", 0.5901, 0.616], ["Pernos galvanizados", 0.7163, 0.5075], ["Parales de baranda en pino", 0.0538, 0.1511], ["Pasamanos en teca", 0.2435, 0.1131], ["Varilla corrugada", 0.4991, 0.355]]}},img=document.getElementById('isoImg'),tx=document.getElementById('isoTxt'),sv=document.getElementById('isoLin'),cur='0',NS='http://www.w3.org/2000/svg';
   function lay(){var R=sv.getBoundingClientRect(),I=img.getBoundingClientRect(),T=tx.getBoundingClientRect();
     if(!I.width)return;
     var sp=[].slice.call(tx.children).sort(function(a,b){return a._y-b._y;}),G=8,off=I.top-T.top;
