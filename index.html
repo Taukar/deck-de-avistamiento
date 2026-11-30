@@ -177,6 +177,8 @@ footer p{font-size:13px;font-weight:300;margin:14px 0 0}
 .presu-t{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--oliva);font-weight:500;margin:26px 0 4px}
 .materiales img.muestra{display:block;object-fit:cover;width:100%}
 .presu tr.sub2 td{border-top:1.5px solid var(--caqui);color:var(--gris)}
+.iso-mat{margin:8px 0 28px}.iso-mat img{display:block;width:100%;height:auto;background:#fff}
+.controles{flex-wrap:wrap!important;left:6px!important;right:6px!important;padding:0!important}
 .opciones{display:flex;gap:6px;margin-bottom:8px}
 .opciones button{flex:1;font-size:13px;padding:0 4px}
 .presu tr.sub td{color:var(--oliva);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding-top:18px}
@@ -210,7 +212,7 @@ footer p{font-size:13px;font-weight:300;margin:14px 0 0}
   <section id="presentacion">
     <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Presentación</h2></div>
     <p>Una plataforma en teca de 2,50 × 2,00 m, elevada sobre la ladera.</p>
-    <p>Se apoya en ocho pilotes de alfarda de pino y una estructura de pino quemado e inmunizado. Bajo el deck no hay cortes ni rellenos: el terreno queda intacto y el deck sigue la pendiente con pilotes de distinta altura.</p>
+    <p>Se apoya en ocho pilotes de eucalipto y una estructura de pino quemado e inmunizado. Bajo el deck no hay cortes ni rellenos: el terreno queda intacto y el deck sigue la pendiente con pilotes de distinta altura.</p>
   </section>
 
   
@@ -230,7 +232,7 @@ footer p{font-size:13px;font-weight:300;margin:14px 0 0}
       <button type="button" class="vista3d" data-vista="lote" aria-pressed="false">En el lote</button>
     </div>
   </div>
-  <div class="bajo3d"><div class="opciones"><button type="button" class="opc3d" data-opc="0" aria-pressed="true">Sin baranda</button><button type="button" class="opc3d" data-opc="1" aria-pressed="false">Baranda op1</button></div><button type="button" id="bTeca" aria-pressed="false">Ver la estructura sin el piso</button></div>
+  <div class="bajo3d"><div class="opciones"><button type="button" class="opc3d" data-opc="0" aria-pressed="true">Sin baranda</button><button type="button" class="opc3d" data-opc="1" aria-pressed="false">Baranda</button></div><button type="button" id="bTeca" aria-pressed="false">Ver la estructura sin el piso</button></div>
 </div>
 
 <main>
@@ -241,7 +243,7 @@ footer p{font-size:13px;font-weight:300;margin:14px 0 0}
       <tr><th scope="row">Altura del piso</th><td>0,85 a 0,87 m sobre el terreno en la fila de pilotes del volado y 0,38 a 0,43 m en la del frente de acceso</td></tr>
       <tr><th scope="row">Piso</th><td>28 tablas de teca de 8 cm, con junta de 1 cm</td></tr>
       <tr><th scope="row">Baranda</th><td>Opcional, de 0,85 m de alto en el volado y los dos laterales; el frente de acceso queda libre para entrar</td></tr>
-      <tr><th scope="row">Apoyos</th><td>8 pilotes de alfarda de pino inmunizado de Ø 10 cm, en dos filas a 1,29 m</td></tr>
+      <tr><th scope="row">Apoyos</th><td>8 pilotes de eucalipto inmunizado de Ø 10 cm, en dos filas a 1,29 m</td></tr>
     </table>
     <p class="guia"><b>Nota de guía:</b> las alturas salen del levantamiento topográfico; se confirman al replantear los pilotes en el sitio.</p>
   </section>
@@ -257,74 +259,53 @@ footer p{font-size:13px;font-weight:300;margin:14px 0 0}
   <section id="construccion">
     <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Cómo se construye</h2></div>
     <ul class="programa">
-      <li><b>Pilotes.</b> Ocho alfardas de pino inmunizado de Ø 10 cm, quemadas y con Stacon, enterradas 60 cm.</li>
+      <li><b>Pilotes.</b> Ocho pilotes de eucalipto inmunizado de Ø 10 cm, quemados y con Stacon, enterrados 60 cm.</li>
       <li><b>Estructura.</b> Vigas, viguetas y riostras de pino de 8 × 4 cm, quemado e inmunizado con Stacon, unidas a media madera y con pernos galvanizados.</li>
       <li><b>Estabilidad.</b> En cada eje de pilotes, riostras en V y pies de amigo; a lo largo, dos diagonales de madera de 4 × 4 en la fila de pilotes del volado; todas las diagonales quedan a 5 cm del terreno.</li>
-      <li><b>Baranda (opcional).</b> En el volado y los laterales, de 0,85 m sobre el piso. <b>Op1:</b> parales de dos listones de pino de 4 × 8 por fuera del deck, anclados a los pilotes, con la viga pasando entre ellos y el pie de amigo llegando hasta ellos, pasamanos de teca de 8 × 2 por dentro y dos varillas corrugadas de 12 mm.</li>
+      <li><b>Baranda (opcional).</b> En el volado y los laterales, de 0,85 m sobre el piso. Parales de dos listones de pino de 4 × 8 por fuera del deck, anclados a los pilotes, con la viga pasando entre ellos y el pie de amigo llegando hasta ellos, pasamanos de teca de 8 × 2 por dentro y dos varillas corrugadas de 12 mm.</li>
       <li><b>Piso.</b> Tablas de teca atornilladas por debajo a listones de amarre de pino fijados a las viguetas: no se ven tornillos por encima.</li>
     </ul>
   </section>
 
   <section id="materiales">
     <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Materiales</h2></div>
+    <div class="iso-mat">
+      <div class="opciones"><button type="button" class="opc3d" data-opc="0" aria-pressed="true">Sin baranda</button><button type="button" class="opc3d" data-opc="1" aria-pressed="false">Baranda</button></div>
+      <img id="isoMat" src="img/materiales_sin.jpg" alt="Isométrico del deck con los materiales señalados">
+    </div>
     <div class="materiales">
-      <figure><div class="muestra" style="background:#9C5A34"></div><figcaption><b>Teca</b>Madera dura para exterior en el piso; con el tiempo toma un tono gris plata.</figcaption></figure>
+      <figure><div class="muestra" style="background:#9C5A34"></div><figcaption><b>Teca</b>Madera dura para exterior en el piso.</figcaption></figure>
       <figure><div class="muestra" style="background:#56423A"></div><figcaption><b>Pino quemado</b>Toda la estructura bajo el piso, quemada e inmunizada con Stacon.</figcaption></figure>
-      <figure><img class="muestra" src="img/alfarda.jpg" alt="Alfardas de pino inmunizado"><figcaption><b>Alfarda inmunizada</b>Pilotes rollizos de pino de Ø 10 cm, la parte que va en contacto con el terreno.</figcaption></figure>
-      <figure><div class="muestra" style="background:#6E747C"></div><figcaption><b>Acero zincado</b>Pernos de varilla roscada, tuercas y arandelas en todas las uniones.</figcaption></figure>
+      <figure><img class="muestra" src="img/alfarda.jpg" alt="Pilotes rollizos de eucalipto inmunizado"><figcaption><b>Eucalipto inmunizado</b>Pilotes rollizos de Ø 10 cm, la parte que va en contacto con el terreno.</figcaption></figure>
+      <figure><div class="muestra" style="background:#8C9196"></div><figcaption><b>Acero galvanizado</b>Pernos, tuercas, arandelas y tornillos de todas las uniones.</figcaption></figure>
     </div>
   </section>
 
   <section id="inversion">
     <div class="rot"><div class="barras"><i></i><i></i><i></i></div><h2>Inversión</h2></div>
     <table class="presu resumen">
-      <tr><th scope="col">Opción</th><th scope="col">Descripción</th><th scope="col" class="val">Valor</th></tr>
-      <tr data-op="0" class="activa"><td>Base</td><td>Deck sin baranda</td><td class="val">$ 2.803.000</td></tr>
-      <tr data-op="1"><td>Con baranda op1</td><td>Parales dobles de pino, pasamanos de teca y varillas</td><td class="val">$ 3.711.000</td></tr>
+      <tr><th scope="col">Propuesta</th><th scope="col">Descripción</th><th scope="col" class="val">Valor</th></tr>
+      <tr data-op="0" class="activa"><td>Deck</td><td>Deck de teca sin baranda</td><td class="val">$ 3.403.000</td></tr>
+      <tr data-op="1"><td>Con baranda</td><td>Deck con baranda de 0,85 m</td><td class="val">$ 4.311.000</td></tr>
+    </table>
+    <h3 class="presu-t">Detalle</h3>
+    <table class="presu">
+      <tr><th scope="col">Ítem</th><th scope="col" class="val">Valor</th></tr>
+      <tr><td>Madera estructural</td><td class="val">$ 1.346.000</td></tr>
+      <tr><td>Madera del deck</td><td class="val">$ 1.306.000</td></tr>
+      <tr><td>Tornillería galvanizada</td><td class="val">$ 516.000</td></tr>
+      <tr><td>Pintura de protección y varios</td><td class="val">$ 235.000</td></tr>
+      <tr class="total"><td>Deck</td><td class="val">$ 3.403.000</td></tr>
+      <tr><td>Baranda</td><td class="val">$ 908.000</td></tr>
+      <tr class="total"><td>Deck con baranda</td><td class="val">$ 4.311.000</td></tr>
     </table>
     <p class="pie">Valores con materiales y mano de obra. El material del deck se envía junto con el material restante de la cabaña.</p>
-    <h3 class="presu-t">Deck sin baranda</h3>
-    <table class="presu">
-      <tr><th scope="col">Ítem</th><th scope="col" class="cant">Cant.</th><th scope="col" class="val">Valor</th></tr>
-      <tr><td>Alfarda pino inmunizado cepillado Ø10 × 4,00 m (pilotes)</td><td class="cant">2 und</td><td class="val">$ 173.800</td></tr>
-      <tr><td>Estacón inmunizado Ø10 × 2,20 m (2 pilotes altos)</td><td class="cant">1 und</td><td class="val">$ 49.900</td></tr>
-      <tr><td>Pino 4 × 8,5 × 3,00 m inmunizado (incluye 3 para listones de amarre)</td><td class="cant">15 und</td><td class="val">$ 418.500</td></tr>
-      <tr><td>Teca seca deck 8 × 1,8 cm (por m²)</td><td class="cant">5,5 m²</td><td class="val">$ 632.500</td></tr>
-      <tr><td>Madera polín 4 × 4 × 3,00 m (diagonales longitudinales)</td><td class="cant">1 und</td><td class="val">$ 10.000</td></tr>
-      <tr><td>Inmunizante Stacon negro, galón</td><td class="cant">2 gal</td><td class="val">$ 113.800</td></tr>
-      <tr><td>Varilla roscada ½" galvanizada (set de 9 × 1 m)</td><td class="cant">2 sets</td><td class="val">$ 163.800</td></tr>
-      <tr><td>Tuerca hexagonal zinc ½"</td><td class="cant">110 und</td><td class="val">$ 27.720</td></tr>
-      <tr><td>Arandela plana zinc ½"</td><td class="cant">110 und</td><td class="val">$ 21.890</td></tr>
-      <tr><td>Tornillo madera irizado 8 × 1½" (paq. 100), teca por debajo</td><td class="cant">3 paq</td><td class="val">$ 23.700</td></tr>
-      <tr><td>Tornillo madera irizado 10 × 2½" (paq. 100), listón a vigueta</td><td class="cant">1 paq</td><td class="val">$ 12.900</td></tr>
-      <tr class="sub2"><td colspan="2">Materiales</td><td class="val">$ 1.649.000</td></tr>
-      <tr><td colspan="2">Mano de obra</td><td class="val">$ 1.154.000</td></tr>
-      <tr class="total"><td colspan="2">Total deck</td><td class="val">$ 2.803.000</td></tr>
-    </table>
-    <h3 class="presu-t">Baranda op1 · parales dobles y varillas</h3>
-    <table class="presu">
-      <tr><th scope="col">Ítem</th><th scope="col" class="cant">Cant.</th><th scope="col" class="val">Valor</th></tr>
-      <tr><td>Pino 4 × 8,5 × 3,00 m inmunizado (16 listones de parales)</td><td class="cant">8 und</td><td class="val">$ 223.200</td></tr>
-      <tr><td>Teca seca 8 × 2 cm para pasamanos (6,0 m)</td><td class="cant">0,55 m²</td><td class="val">$ 63.250</td></tr>
-      <tr><td>Varilla corrugada 12 mm × 6 m</td><td class="cant">3 und</td><td class="val">$ 73.500</td></tr>
-      <tr><td>Varilla roscada zinc ½" (por metro)</td><td class="cant">7 m</td><td class="val">$ 78.722</td></tr>
-      <tr><td>Tuerca hexagonal zinc ½"</td><td class="cant">56 und</td><td class="val">$ 14.112</td></tr>
-      <tr><td>Arandela plana zinc ½"</td><td class="cant">56 und</td><td class="val">$ 11.144</td></tr>
-      <tr><td>Inmunizante Stacon negro, galón</td><td class="cant">1 gal</td><td class="val">$ 56.900</td></tr>
-      <tr><td>Tornillo madera irizado 10 × 2½" (paq. 100), pasamanos</td><td class="cant">1 paq</td><td class="val">$ 12.900</td></tr>
-      <tr class="sub2"><td colspan="2">Materiales</td><td class="val">$ 534.000</td></tr>
-      <tr><td colspan="2">Mano de obra</td><td class="val">$ 374.000</td></tr>
-      <tr class="total"><td colspan="2">Baranda op1</td><td class="val">$ 908.000</td></tr>
-      <tr class="total"><td colspan="2">Deck con baranda op1</td><td class="val">$ 3.711.000</td></tr>
-    </table>
-    <p class="guia"><b>Nota de guía:</b> precios con IVA de la app Gestión de materiales (29-nov-2026), tomando el mejor; alfardas, estacón, pino 4 × 8,5, varilla roscada en set y tornillos irizados de Homecenter. No incluye concreto ni grava del empotramiento de los pilotes.</p>
   </section>
 </main>
 
 <footer>
   <div class="dentro">
     <img src="taukar-espacios.png" alt="TAUKAR Espacios">
-      <p>29 de noviembre de 2026. Diseño preliminar sujeto a ajustes, sin validez para construcción.</p>
   </div>
 </footer>
 <script>
@@ -415,7 +396,7 @@ document.getElementById('verGuia').addEventListener('click',function(){document.
   bT.addEventListener('click',function(){conTeca=!conTeca;bT.setAttribute('aria-pressed',conTeca?'false':'true');bT.textContent=conTeca?'Ver la estructura sin el piso':'Volver a poner el piso';pide();});
 
   var opc=0,bo=[].slice.call(document.querySelectorAll('.opc3d'));
-  bo.forEach(function(b){b.addEventListener('click',function(){opc=+b.dataset.opc;bo.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  bo.forEach(function(b){b.addEventListener('click',function(){opc=+b.dataset.opc;bo.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.opc===b.dataset.opc?'true':'false');});var im=document.getElementById('isoMat');if(im)im.src=opc?'img/materiales_baranda.jpg':'img/materiales_sin.jpg';
     document.querySelectorAll('[data-op]').forEach(function(el){el.classList.toggle('activa',+el.dataset.op===opc);});pide();});});
   /* Arrastre: girar (clic o un dedo), desplazar (rueda presionada, clic derecho, Mayús o dos dedos) y zoom hacia el cursor */
   var pts={},d0=0,dist0=0,m0=null,modo='gira';
