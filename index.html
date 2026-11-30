@@ -496,7 +496,7 @@ body{font-size:12pt}section{padding-top:22px;break-inside:auto}.dibujo,.iso,tabl
       if(demo)a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',a.href);[].forEach.call(ul.querySelectorAll('a'),function(x){x.classList.toggle('on',x===a);});});
       li.appendChild(a);ul.appendChild(li);});
     cub.appendChild(ul);cub.classList.add('con-vers');
-    var sub=document.querySelector('.sub');if(sub&&!demo){var sp=document.createElement('span');sp.className='ver-sub';sp.textContent=' · V'+act;sub.appendChild(sp);}
+    var sub=document.querySelector('.sub');if(sub&&!demo){var sp=document.createElement('span');sp.className='ver-sub';sp.textContent=' · V'+act;sub.appendChild(sp);}}
   fetch(raiz+'versiones.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{versiones:[]};}).then(function(d){pinta(d.versiones);}).catch(function(){pinta([]);});
 })();
 </script>
