@@ -5,6 +5,7 @@ from pptx.util import Inches,Pt,Emu
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 from PIL import Image
+A='{http://schemas.openxmlformats.org/drawingml/2006/main}'
 W='/home/claude/work/ppt/';IMG=W+'img/'
 p=Presentation(W+'est.pptx');S=list(p.slides)
 FONT='Avenir Next LT Pro Light';GRIS=RGBColor(0x59,0x59,0x59);OLIVA=RGBColor(0x42,0x4D,0x22)
@@ -28,7 +29,9 @@ def texto(shape,parrafos,ip=0):
             np.append(r)
         tf._txBody.append(np)
 def cab(sl,t1,t2,d1,d2):
-    texto(sh(sl,'CuadroTexto 12'),[[(t1,True)]]);texto(sh(sl,'CuadroTexto 13'),[[(t2,True)]])
+    c12=sh(sl,'CuadroTexto 12');c12.width=Inches(5.75);texto(c12,[[(t1,True)]])
+    for r in c12._element.iter(A+'rPr'):r.set('sz','2000')
+    texto(sh(sl,'CuadroTexto 13'),[[(t2,True)]])
     a=[x for x in sl.shapes if x.has_text_frame and x.text_frame.text.strip() and x.left>Inches(5)]
     a.sort(key=lambda x:x.top);texto(a[0],[[(d1,False)]]);texto(a[1],[[(d2,False)]])
 def imagen(sl,f,x,y,w,h):
