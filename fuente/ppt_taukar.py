@@ -120,7 +120,7 @@ imagen(s,IMG+'iso_bar.png',0.4,2.55,9.2,4.7)
 # 7 inversión
 s=S[6];cab(s,'DECK DE AVISTAMIENTO','DECK','Inversión','Valores')
 borra(sh(s,'Imagen 25'))
-ti=tabla(s,1.2,1.75,7.6,[['ÍTEM','VALOR'],['Madera estructural','$ 1.346.000'],['Madera del deck','$ 1.306.000'],['Tornillería galvanizada','$ 516.000'],['Pintura de protección y varios','$ 235.000'],['Deck','$ 3.403.000'],['',''],['Deck con baranda','$ 4.311.000']],[5.6,2.0],sz=13,totales=(5,7))
+ti=tabla(s,1.2,1.75,7.6,[['ÍTEM','VALOR'],['Madera estructural','$ 1.127.000'],['Madera del deck','$ 1.094.000'],['Tornillería galvanizada','$ 432.000'],['Pintura de protección y varios','$ 197.000'],['Deck','$ 2.850.000'],['',''],['Deck con baranda','$ 3.730.000']],[5.6,2.0],sz=13,totales=(5,7))
 
 for i in range(len(ti.rows)):
     for j in range(2):
