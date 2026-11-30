@@ -84,7 +84,7 @@ ps=sh(s,'CuadroTexto 1').text_frame._txBody.findall(A+'p')
 num=sh(s,'CuadroTexto 1')
 for q in ps[3:]:
     pp=q.find(A+'pPr');pp.set('marL','342900');pp.set('indent','-342900');etree.SubElement(pp,A+'buAutoNum').set('type','arabicPeriod')
-texto(sh(s,'CuadroTexto 19'),[[('29 de noviembre de 2026',True)]])
+texto(sh(s,'CuadroTexto 19'),[[('30 de noviembre de 2026',True)]])
 for r in sh(s,'CuadroTexto 19')._element.iter(A+'rPr'):r.set('spc','100')
 # 2 presentación y medidas
 s=S[1];cab(s,'DECK DE AVISTAMIENTO','DECK','Presentación','Medidas')
