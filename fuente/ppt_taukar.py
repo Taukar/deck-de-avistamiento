@@ -60,6 +60,19 @@ def tabla(sl,x,y,w,filas,anchos,sz=11,totales=()):
             if j==len(f)-1 and len(f)==2 and anchos[-1]<3:pa.alignment=PP_ALIGN.RIGHT
             c.fill.background()
     return t
+
+from lxml import etree as ET
+def linea(c,lados,col='9BA77A',w=9525):
+    tcPr=c._tc.get_or_add_tcPr()
+    for l in ('lnL','lnR','lnT','lnB'):
+        for x in tcPr.findall(A+l):tcPr.remove(x)
+    for l in ('lnL','lnR','lnT','lnB'):
+        ln=ET.SubElement(tcPr,A+l,w=str(w if l in lados else 0),cap='flat',cmpd='sng',algn='ctr')
+        if l in lados:
+            sf=ET.SubElement(ln,A+'solidFill');ET.SubElement(sf,A+'srgbClr',val=col)
+        else:ET.SubElement(ln,A+'noFill')
+    # los bordes deben ir antes del relleno
+    for x in [e for e in tcPr if not e.tag.split('}')[1].startswith('ln')]:tcPr.remove(x);tcPr.append(x)
 # 1 portada
 s=S[0]
 texto(sh(s,'CuadroTexto 29'),[[('DECK DE',True)],[('AVISTAMIENTO',True)]])
@@ -107,6 +120,13 @@ imagen(s,IMG+'iso_bar.png',0.4,2.55,9.2,4.7)
 # 7 inversión
 s=S[6];cab(s,'DECK DE AVISTAMIENTO','DECK','Inversión','Valores')
 borra(sh(s,'Imagen 25'))
-tabla(s,1.2,1.75,7.6,[['ÍTEM','VALOR'],['Madera estructural','$ 1.346.000'],['Madera del deck','$ 1.306.000'],['Tornillería galvanizada','$ 516.000'],['Pintura de protección y varios','$ 235.000'],['Deck','$ 3.403.000'],['',''],['Deck con baranda','$ 4.311.000']],[5.6,2.0],sz=13,totales=(5,7))
+ti=tabla(s,1.2,1.75,7.6,[['ÍTEM','VALOR'],['Madera estructural','$ 1.346.000'],['Madera del deck','$ 1.306.000'],['Tornillería galvanizada','$ 516.000'],['Pintura de protección y varios','$ 235.000'],['Deck','$ 3.403.000'],['',''],['Deck con baranda','$ 4.311.000']],[5.6,2.0],sz=13,totales=(5,7))
+
+for i in range(len(ti.rows)):
+    for j in range(2):
+        c=ti.cell(i,j)
+        if i==6:linea(c,('lnT','lnB'))
+        else:linea(c,('lnL','lnR','lnT','lnB'),w=19050 if i in (5,7) else 9525)
+        c.margin_left=c.margin_right=Inches(0.12)
 caja(s,1.2,4.75,7.6,0.8,[[('Valores con materiales y mano de obra. El material del deck se envía junto con el material restante de la cabaña.',False)]],sz=11)
 p.save(W+'Deck_avistamiento_presentacion_rev1.pptx')
